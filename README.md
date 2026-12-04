@@ -41,6 +41,7 @@
 | 中文 | 韓文 | 讀音 |
 | :--- | :--- | :--- |
 | 請不要辣 | 안 맵게 해주세요. | An maep-ge hae-ju-se-yo |
+| 請不要加蔥、蒜 | 파하고 마늘 빼주세요. | Pa-ha-go ma-neul ppae-ju-se-yo |
 | 請幫我退稅（Tax Free） | 택스 프리 해주세요. | Tax free hae-ju-se-yo |
 | 我要結帳 | 계산해 주세요. | Gye-san-hae ju-se-yo |
 | 請問可以刷卡嗎？ | 카드 되나요? | Ka-deu doe-na-yo? |

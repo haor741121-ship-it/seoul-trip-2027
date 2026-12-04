@@ -911,8 +911,25 @@
       <div class="stack">
         <div id="korean-section" class="card guide-card">
           <h2>🗣️ 實用韓文「指指點點」救急卡</h2>
-          <p style="margin-bottom:10px;">點擊任一張卡片即可<strong>全螢幕特大字顯示</strong>，直接給店員看超方便！</p>
+          <p style="margin-bottom:10px;">點擊任一張卡片即可<strong>全螢幕特大字顯示</strong>給店員看！下方也可自由新增自訂句子。</p>
           <div id="phrase-list" class="phrase-grid"></div>
+
+          <div class="sub-box" style="margin-top:14px;">
+            <div class="sub-box-title" style="margin-bottom:8px;">✏️ 自訂韓文救急卡（通用版）</div>
+            <div class="field">
+              <label for="custom-zh">中文意思（想說的話）</label>
+              <input id="custom-zh" type="text" placeholder="例：請問可以外帶嗎？／我對蝦子過敏" />
+            </div>
+            <button type="button" class="btn btn-green btn-block" style="margin-top:0; margin-bottom:10px;" onclick="translateCustomPhrase()">🔤 用 Papago 翻譯成韓文</button>
+            <div class="field">
+              <label for="custom-ko">韓文內容（從 Papago 複製貼上）</label>
+              <input id="custom-ko" type="text" placeholder="例：포장 되나요?" />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="addCustomPhrase()">➕ 新增救急卡</button>
+              <button type="button" class="btn btn-secondary" onclick="previewCustomPhrase()">🔍 直接放大顯示</button>
+            </div>
+          </div>
         </div>
 
         <div class="card guide-card">
@@ -1201,6 +1218,7 @@
 
     const koreanPhrases = [
       { zh: "請不要辣（不吃辣必用）", ko: "안 맵게 해주세요.", rom: "An maep-ge hae-ju-se-yo" },
+      { zh: "請不要加蔥、蒜", ko: "파하고 마늘 빼주세요.", rom: "Pa-ha-go ma-neul ppae-ju-se-yo" },
       { zh: "請幫我退稅（Tax Free）", ko: "택스 프리 해주세요.", rom: "Tax free hae-ju-se-yo" },
       { zh: "我要結帳", ko: "계산해 주세요.", rom: "Gye-san-hae ju-se-yo" },
       { zh: "請問可以刷卡嗎？", ko: "카드 되나요?", rom: "Ka-deu doe-na-yo?" },
@@ -1319,23 +1337,88 @@
       document.querySelectorAll("details.day-card").forEach(d => d.open = false);
     });
 
-    // ==================== KOREAN PHRASES ====================
+    // ==================== KOREAN PHRASES (BUILT-IN + CUSTOM) ====================
+    const PHRASE_KEY = "seoul_trip_2027_custom_phrases_v1";
+    let customPhrases = [];
+    try { customPhrases = JSON.parse(localStorage.getItem(PHRASE_KEY) || "[]"); } catch (_) {}
+
     const phraseList = document.getElementById("phrase-list");
-    koreanPhrases.forEach(p => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "phrase-card";
-      btn.innerHTML = `
-        <div>
-          <div class="phrase-zh">${p.zh}</div>
-          <div class="phrase-ko">${p.ko}</div>
-          <div class="phrase-rom">${p.rom}</div>
-        </div>
-        <span style="font-size:18px;">🔍</span>
-      `;
-      btn.addEventListener("click", () => openBigModal(p.zh, p.ko, p.rom));
-      phraseList.appendChild(btn);
-    });
+
+    function saveCustomPhrases() {
+      try { localStorage.setItem(PHRASE_KEY, JSON.stringify(customPhrases)); } catch (_) {}
+    }
+
+    function renderPhrases() {
+      phraseList.innerHTML = "";
+      koreanPhrases.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "phrase-card";
+        btn.innerHTML = `
+          <div>
+            <div class="phrase-zh">${p.zh}</div>
+            <div class="phrase-ko">${p.ko}</div>
+            <div class="phrase-rom">${p.rom}</div>
+          </div>
+          <span style="font-size:18px;">🔍</span>
+        `;
+        btn.addEventListener("click", () => openBigModal(p.zh, p.ko, p.rom));
+        phraseList.appendChild(btn);
+      });
+
+      customPhrases.forEach((p, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "phrase-card";
+        wrap.style.cursor = "pointer";
+        wrap.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div class="phrase-zh">⭐ ${p.zh}</div>
+            <div class="phrase-ko">${p.ko}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <span style="font-size:18px;">🔍</span>
+            <button type="button" aria-label="刪除" style="border:none; background:var(--danger-bg); color:var(--danger-text); border-radius:8px; padding:4px 8px; font-size:12px; font-weight:700; cursor:pointer;">✕</button>
+          </div>
+        `;
+        wrap.addEventListener("click", () => openBigModal(p.zh, p.ko, ""));
+        wrap.querySelector("button").addEventListener("click", (e) => {
+          e.stopPropagation();
+          customPhrases.splice(idx, 1);
+          saveCustomPhrases();
+          renderPhrases();
+          showToast("已刪除自訂救急卡");
+        });
+        phraseList.appendChild(wrap);
+      });
+    }
+    renderPhrases();
+
+    function translateCustomPhrase() {
+      const zh = document.getElementById("custom-zh").value.trim();
+      if (!zh) { showToast("請先輸入想翻譯的中文！"); return; }
+      window.open("https://papago.naver.com/?sk=auto&tk=ko&st=" + encodeURIComponent(zh), "_blank", "noopener");
+    }
+
+    function addCustomPhrase() {
+      const zhEl = document.getElementById("custom-zh");
+      const koEl = document.getElementById("custom-ko");
+      const zh = zhEl.value.trim();
+      const ko = koEl.value.trim();
+      if (!zh || !ko) { showToast("請填寫中文意思與韓文內容！"); return; }
+      customPhrases.push({ zh, ko });
+      saveCustomPhrases();
+      renderPhrases();
+      zhEl.value = "";
+      koEl.value = "";
+      showToast("✅ 已新增自訂韓文救急卡！");
+    }
+
+    function previewCustomPhrase() {
+      const zh = document.getElementById("custom-zh").value.trim();
+      const ko = document.getElementById("custom-ko").value.trim();
+      if (!ko) { showToast("請先貼上韓文內容再放大顯示！"); return; }
+      openBigModal(zh || "自訂韓文救急卡", ko, "");
+    }
 
     // ==================== MODAL ====================
     function openBigModal(sub, ko, extra) {
