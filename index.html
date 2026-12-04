@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>首爾 8 日冬遊（1/28–2/4）行程表</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --primary-text: #ffffff;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-text: #047857;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-text: #b45309;
+      --tip-bg: rgba(99, 102, 241, 0.12);
+      --tip-text: #4338ca;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --surface: #0f172a;
+        --border: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-soft: rgba(59, 130, 246, 0.18);
+        --primary-text: #ffffff;
+        --ok-bg: rgba(16, 185, 129, 0.18);
+        --ok-text: #34d399;
+        --warn-bg: rgba(245, 158, 11, 0.18);
+        --warn-text: #fbbf24;
+        --tip-bg: rgba(129, 140, 248, 0.18);
+        --tip-text: #a5b4fc;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .hero {
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: 0 0 4px;
+    }
+    h1 {
+      font-size: 20px;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .season-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .hero-desc {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sticky Tabs */
+    .tabs {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 5px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 4px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .link-btn.secondary { color: var(--muted); }
+
+    /* Accordion Day Cards */
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    details.day-card {
+      overflow: hidden;
+    }
+    details.day-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    details.day-card > summary::-webkit-details-marker { display: none; }
+
+    .day-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .day-num {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .day-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-tip { background: var(--tip-bg); color: var(--tip-text); }
+
+    .day-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .day-food {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    details[open] .chevron { transform: rotate(180deg); }
+
+    .day-body {
+      border-top: 1px solid var(--border);
+      padding: 14px 16px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .route-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .route-list li { margin-bottom: 4px; }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .info-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .tip-box {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .tip-box p {
+      margin: 0;
+      color: var(--text);
+      font-size: 12.5px;
+    }
+
+    /* Info Cards for Transport / Payment */
+    .guide-card {
+      padding: 16px;
+    }
+    .guide-card h2 {
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+    .guide-card p, .guide-card li {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .guide-card strong { color: var(--text); }
+    .guide-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .guide-card li { margin-bottom: 6px; }
+    .sub-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .sub-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .sub-box-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-item input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">SEOUL WINTER TRIP ・ 8天7夜</p>
+          <h1>首爾行程總覽（1/28 – 2/4）</h1>
+        </div>
+        <span class="season-pill">❄️ 冬季版</span>
+      </div>
+      <p class="hero-desc">
+        點擊每日卡片即可展開或收合順遊動線、交通搭法與冬季注意事項，方便旅伴用手機隨時確認。
+      </p>
+    </header>
+
+    <nav class="card tabs" aria-label="分頁導覽">
+      <button type="button" class="tab-btn active" data-tab="itinerary">📅 行程</button>
+      <button type="button" class="tab-btn" data-tab="transport">🚇 交通</button>
+      <button type="button" class="tab-btn" data-tab="payment">💳 消費</button>
+      <button type="button" class="tab-btn" data-tab="checklist">✅ 清單</button>
+    </nav>
+
+    <!-- TAB 1: ITINERARY -->
+    <section id="panel-itinerary" class="panel active">
+      <div class="toolbar">
+        <span>點擊日期展開詳情</span>
+        <div class="toolbar-actions">
+          <button type="button" class="link-btn" id="expand-all">全部展開</button>
+          <span>|</span>
+          <button type="button" class="link-btn secondary" id="collapse-all">全部收合</button>
+        </div>
+      </div>
+      <div id="days-list" class="stack"></div>
+    </section>
+
+    <!-- TAB 2: TRANSPORT -->
+    <section id="panel-transport" class="panel">
+      <div class="stack">
+        <div class="card guide-card">
+          <h2>✈️ 機場 ↔ 市區怎麼搭？</h2>
+          <p><strong>金浦機場 (GMP) → 弘大／孔德／麻浦：</strong>直接搭 <strong>AREX 機場快線（普通列車）</strong>，免買對號座，刷交通卡進站即可。</p>
+          <ul>
+            <li>金浦機場 → 弘大入口站：約 <strong>14 分鐘</strong></li>
+            <li>金浦機場 → 孔德站：約 <strong>18 分鐘</strong></li>
+            <li>若去程飛仁川機場 (ICN)：搭普通列車約 53 分鐘到弘大，或搭機場巴士 6002 / 6015 號直達市區。</li>
+          </ul>
+        </div>
+
+        <div class="card guide-card">
+          <h2>💳 首爾交通卡怎麼選？</h2>
+          <div class="sub-box">
+            <div class="sub-box-head">
+              <span class="sub-box-title">方案 A：WOWPASS / T-money 一卡到底</span>
+              <span class="badge badge-ok">最推薦</span>
+            </div>
+            <p style="margin:0;">全韓國通用（首爾、仁川、加平、公車、地鐵）。這趟有去南怡島和仁川，用 T-money 最無腦、不會遇到出不了站的狀況。</p>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-head">
+              <span class="sub-box-title">方案 B：氣候同行卡 5 日券 (₩15,000)</span>
+              <span class="badge badge-tip">省錢派</span>
+            </div>
+            <p style="margin:0;">適合用在 <strong>Day 1–4、Day 6、Day 8（支援金浦機場）</strong> 的首爾市區無限搭。⚠️ <strong>Day 5（加平）與 Day 7（仁川）超出範圍不可刷出</strong>，須換刷 T-money。</p>
+          </div>
+        </div>
+
+        <div class="card guide-card">
+          <h2>📱 必裝交通 App 與叫車</h2>
+          <ul>
+            <li><strong>Naver Map（必裝）：</strong>支援繁體中文！韓國因法規限制，Google Maps 無法導航步行與精準地鐵轉乘，請一律用 Naver Map。</li>
+            <li><strong>Uber（原 UT）：</strong>冬天太冷或 3–4 人分攤直接叫計程車很划算，用台灣帳號綁台灣信用卡即可直接叫車。</li>
+            <li><strong>省力轉乘：</strong>Naver Map 會提示最快轉乘車廂門號（如 5-2），照著搭可少走很多地鐵長廊。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAYMENT -->
+    <section id="panel-payment" class="panel">
+      <div class="stack">
+        <div class="card guide-card">
+          <h2>🏆 黃金消費配比：信用卡 70% ＋ WOWPASS 20% ＋ 現金 10%</h2>
+          <p>韓國是高度無現金社會，95% 以上店家都可刷卡，不需要換大筆韓元現鈔。</p>
+
+          <div class="sub-box">
+            <div class="sub-box-title">1. 台灣海外高回饋實體信用卡（主力）</div>
+            <p style="margin:4px 0 0;">選海外回饋 <strong>大於 1.5%</strong> 的 VISA / Mastercard（如 2.5%～3% 以上日韓加碼卡），匯率好又賺回饋。餐廳、百貨、Olive Young、明洞餃子、Uber 都直接刷。</p>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-box-title">2. WOWPASS 卡（神隊友備援）</div>
+            <p style="margin:4px 0 0;">結合「韓國本地簽帳卡＋T-money」。在弘大／明洞機台可直接投台幣換韓元入卡；遇到自助點餐機或海外卡刷不過時，刷這張幾乎 100% 過關。</p>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-box-title">3. 韓元現金（每人約 ₩100,000～₩150,000）</div>
+            <p style="margin:4px 0 0;">留給 <strong>望遠市場小吃、孔德煎餅市場、路邊攤、T-money 加值</strong>。帶少量台幣到弘大／明洞換錢所換即可。</p>
+          </div>
+        </div>
+
+        <div class="card guide-card">
+          <h2>⚠️ 韓國刷卡＆退稅必知 3 件事</h2>
+          <ul>
+            <li><strong>永遠選「韓元 KRW」結帳：</strong>若問刷台幣 (TWD) 或韓元 (KRW)，一律選 KRW，避免被收高昂 DCC 匯差。</li>
+            <li><strong>務必帶實體卡：</strong>韓國 Apple Pay 僅限大型連鎖／超商，許多餐廳與點餐機仍只收實體晶片卡。</li>
+            <li><strong>單筆滿 ₩15,000 退稅：</strong>隨身帶護照正本！Olive Young、服飾店多支援現場即時退稅。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHECKLIST -->
+    <section id="panel-checklist" class="panel">
+      <div class="card guide-card">
+        <h2>✅ 行前確認清單（本機自動記憶）</h2>
+        <p style="margin-bottom:12px;">勾選狀態會儲存在你的手機瀏覽器中，方便出發前逐項確認。</p>
+        <div id="checklist-items" class="stack"></div>
+      </div>
+    </section>
+
+    <footer>首爾 8 天 7 夜冬遊攻略 ・ 祝旅途愉快 🇰🇷</footer>
+  </div>
+
+  <script>
+    const itinerary = [
+      {
+        day: "Day 1",
+        date: "1/28（四）",
+        title: "抵達、麻浦、弘大",
+        food: "月火食堂烤肉",
+        badgeType: "ok",
+        badgeText: "✅ 順遊 OK",
+        route: [
+          "抵達機場 → 飯店寄放行李／Check-in",
+          "下午：弘大入口站換錢所換少量韓元 ＋ 逛弘大商圈",
+          "晚餐：月火食堂烤肉（建議避開 18:30–19:30 尖峰或先取號）"
+        ],
+        transport: "金浦機場搭 AREX 機場快線普通車 14–18 分鐘直達弘大入口／孔德站。麻浦與弘大間搭地鐵 1–2 站或計程車約 10 分鐘。",
+        tips: "第一天排輕鬆逛街＋吃烤肉非常剛好！若要辦 WOWPASS，弘大入口站機台即可直接領卡儲值。"
+      },
+      {
+        day: "Day 2",
+        date: "1/29（五）",
+        title: "景福宮、北村、三清洞、益善洞",
+        food: "人蔘雞湯",
+        badgeType: "tip",
+        badgeText: "👟 步行量大",
+        route: [
+          "上午：景福宮（10:00 守門將交接儀式）",
+          "早午餐：土俗村蔘雞湯（建議 11:00 前到避開排隊）",
+          "下午：北村韓屋村 → 三清洞散步喝咖啡",
+          "傍晚：益善洞韓屋街逛街＋晚餐"
+        ],
+        transport: "搭地鐵 3 號線至「景福宮站」5 號出口。全區可步行串聯（北村到益善洞可搭計程車 5–8 分鐘省腳力），回程從「鐘路三街站」搭 5 號線直達孔德／麻浦。",
+        tips: "⚠️ 北村韓屋村住宅區實施觀光管制（17:00–翌日 10:00 禁入），務必排在白天！冬天記得穿好走的防滑鞋。"
+      },
+      {
+        day: "Day 3",
+        date: "1/30（六）",
+        title: "聖水洞、首爾林",
+        food: "韓式定食、咖啡",
+        badgeType: "tip",
+        badgeText: "👥 週六人潮多",
+        route: [
+          "上午 10:30 前抵達首爾林（冬日散步＋拍街景）",
+          "午餐：首爾林／聖水洞韓式定食",
+          "下午：聖水洞逛旗艦店、選物店（Dior、Tamburins、大林倉庫）＋ 咖啡廳"
+        ],
+        transport: "從弘大搭地鐵 2 號線直達「聖水站」或「纛島站」約 35 分鐘；從孔德可在往十里轉水仁盆唐線至「首爾林站」。",
+        tips: "週六聖水洞熱門快閃店與咖啡廳排隊人潮多，建議早點出門。冬天首爾林偏冷，散步 30–40 分鐘即可轉戰室內店鋪。"
+      },
+      {
+        day: "Day 4",
+        date: "1/31（日）",
+        title: "望遠市場、漢江騎車、延南洞、弘大",
+        food: "市場小吃、豬腳",
+        badgeType: "warn",
+        badgeText: "❄️ 建議調整騎車",
+        route: [
+          "中午：望遠市場掃街（炸雞丁、糖餅、可樂餅）",
+          "下午：望遠漢江公園（視天氣決定是否騎車，太冷改室內超商吃泡麵看江景）",
+          "傍晚：延南洞小店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
+        ],
+        transport: "搭地鐵 6 號線至「望遠站」2 號出口走 8 分鐘到市場。市場走到漢江公園約 15 分鐘（或搭麻浦 09 公車）。回延南洞／弘大搭計程車約 10 分鐘。",
+        tips: "⚠️ 1 月底漢江邊風極大（常低於 0°C），騎車容易凍傷！若太冷建議改去「汝矣島現代百貨 The Hyundai Seoul」避寒逛街，再回延南洞吃豬腳。"
+      },
+      {
+        day: "Day 5",
+        date: "2/1（一）",
+        title: "南怡島、晨靜樹木園",
+        food: "加平辣炒雞排",
+        badgeType: "warn",
+        badgeText: "🚌 強烈建議跟團",
+        route: [
+          "上午：出發前往加平 → 搭渡輪進南怡島（賞冬日水杉林）",
+          "午餐：加平特色辣炒雞排",
+          "傍晚：晨靜樹木園（冬季限定「五色星光庭園展」點燈夜景！）",
+          "晚上：專車返回弘大／明洞"
+        ],
+        transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大早上上車最省力。【自行前往】須搭 ITX 青春列車到加平站再轉循環巴士／計程車，冬天等車較辛苦。",
+        tips: "1–2 月正好是晨靜樹木園最美的冬季點燈季（約 17:30 亮燈），跟一日團可一次看滿又不怕回程沒車。"
+      },
+      {
+        day: "Day 6",
+        date: "2/2（二）",
+        title: "星空圖書館、水族館、明洞",
+        food: "明洞餃子",
+        badgeType: "ok",
+        badgeText: "🏢 室內避寒日",
+        route: [
+          "上午～下午：三成站 COEX Mall（星空圖書館拍照 → COEX 水族館 → 室內商場逛街）",
+          "傍晚：移動至明洞商圈換錢、採購（Olive Young 旗艦店、伴手禮）",
+          "晚餐：明洞餃子（總店或分店，出餐極快）"
+        ],
+        transport: "從弘大搭地鐵 2 號線直達「三成站」約 45 分鐘（6 號出口連通 COEX）。傍晚再搭 2 號線往「乙支路入口站」約 35 分鐘即達明洞。",
+        tips: "前段全室內非常適合冬天！注意明洞餃子通常 20:30–21:00 打烊，建議 19:30 前抵達（店內先結帳，可刷卡）。"
+      },
+      {
+        day: "Day 7",
+        date: "2/3（三）",
+        title: "仁川中國城、童話村、月尾島",
+        food: "炸醬麵、孔德煎餅",
+        badgeType: "tip",
+        badgeText: "🚆 車程較長",
+        route: [
+          "上午：前往仁川站 → 仁川中國城拍照＋吃韓式炸醬麵",
+          "下午：松月洞童話村散步 → 月尾島看海（海風大可躲室內咖啡廳）",
+          "晚上：返回首爾「孔德站」→ 孔德市場煎餅一條街"
+        ],
+        transport: "搭地鐵 1 號線至終點「仁川站」（從弘大／孔德轉乘約 1 小時 15 分～1.5 小時）。仁川站到月尾島搭公車 45 號或月尾海洋列車。回程搭 1 號線至新吉轉 5 號線直達「孔德站」。",
+        tips: "月尾島靠海，冬天海風刺骨務必戴毛帽手套！孔德市場煎餅街晚上超熱鬧，記得留點韓元現金。"
+      },
+      {
+        day: "Day 8",
+        date: "2/4（四）",
+        title: "退房、金浦機場",
+        food: "簡單早餐",
+        badgeType: "ok",
+        badgeText: "✈️ 輕鬆返程",
+        route: [
+          "整理行李退房 → 飯店附近吃簡單早餐（吐司／飯捲／咖啡）",
+          "前往金浦機場辦理報到、退稅與最後補貨"
+        ],
+        transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車直達「金浦機場站」（僅 14–18 分鐘）。若行李太重，搭計程車約 25–35 分鐘（車資約 ₩20,000–₩28,000）。",
+        tips: "金浦機場動線小、通關快，但仍建議起飛前 2–2.5 小時抵達；若有紙本退稅單記得先辦完再進安檢。"
+      }
+    ];
+
+    const checklistData = [
+      "下載並登入 Naver Map（設定繁體中文）、Uber App",
+      "預訂 Day 5（2/1）南怡島＋晨靜樹木園一日遊",
+      "準備海外回饋 > 1.5% 的實體信用卡（VISA / Mastercard）",
+      "準備少量台幣現鈔（到弘大／明洞換約 ₩100,000–₩150,000）",
+      "準備網卡／eSIM 與韓國轉接頭（雙圓孔 220V）",
+      "冬季保暖：防風羽絨衣、毛帽、手套、圍巾、暖暖包、防滑好走的鞋",
+      "護照正本隨身帶（單筆滿 ₩15,000 現場即時退稅必備）"
+    ];
+
+    // Render Itinerary
+    const daysList = document.getElementById("days-list");
+    itinerary.forEach((item, i) => {
+      const el = document.createElement("details");
+      el.className = "card day-card";
+      if (i === 0) el.open = true;
+      el.innerHTML = `
+        <summary>
+          <div style="min-width:0;">
+            <div class="day-meta">
+              <span class="day-num">${item.day}</span>
+              <span class="day-date">${item.date}</span>
+              <span class="badge badge-${item.badgeType}">${item.badgeText}</span>
+            </div>
+            <div class="day-title">${item.title}</div>
+            <div class="day-food">🍴 ${item.food}</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="day-body">
+          <div>
+            <p class="section-label">📍 建議順遊動線</p>
+            <ul class="route-list">
+              ${item.route.map(r => `<li>${r}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="info-box">
+            <p class="section-label">🚇 交通怎麼搭</p>
+            <p>${item.transport}</p>
+          </div>
+          <div class="tip-box">
+            <p class="section-label">💡 重點提醒</p>
+            <p>${item.tips}</p>
+          </div>
+        </div>
+      `;
+      daysList.appendChild(el);
+    });
+
+    // Expand / Collapse
+    document.getElementById("expand-all").addEventListener("click", () => {
+      document.querySelectorAll("details.day-card").forEach(d => d.open = true);
+    });
+    document.getElementById("collapse-all").addEventListener("click", () => {
+      document.querySelectorAll("details.day-card").forEach(d => d.open = false);
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === target));
+        panels.forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
+      });
+    });
+
+    // Checklist with localStorage
+    const STORAGE_KEY = "seoul_trip_2027_checklist";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
+
+    const checkContainer = document.getElementById("checklist-items");
+    checklistData.forEach((text, idx) => {
+      const label = document.createElement("label");
+      label.className = "check-item" + (saved[idx] ? " done" : "");
+      label.innerHTML = `<input type="checkbox" ${saved[idx] ? "checked" : ""} /><span>${text}</span>`;
+      const input = label.querySelector("input");
+      input.addEventListener("change", () => {
+        saved[idx] = input.checked;
+        label.classList.toggle("done", input.checked);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+      });
+      checkContainer.appendChild(label);
+    });
+  </script>
+</body>
+</html>
