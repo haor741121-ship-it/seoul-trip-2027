@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
-  <title>首爾 8 日冬遊（1/28–2/4）行程表・V1 / V2 比較版</title>
+  <title>首爾 8 日冬遊（1/28–2/4）完整攻略・V1 / V2 比較版</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -20,6 +20,8 @@
       --ok-text: #047857;
       --warn-bg: rgba(245, 158, 11, 0.14);
       --warn-text: #b45309;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-text: #b91c1c;
       --tip-bg: rgba(99, 102, 241, 0.12);
       --tip-text: #4338ca;
       --v2-bg: rgba(14, 165, 233, 0.14);
@@ -42,6 +44,8 @@
         --ok-text: #34d399;
         --warn-bg: rgba(245, 158, 11, 0.18);
         --warn-text: #fbbf24;
+        --danger-bg: rgba(239, 68, 68, 0.18);
+        --danger-text: #f87171;
         --tip-bg: rgba(129, 140, 248, 0.18);
         --tip-text: #a5b4fc;
         --v2-bg: rgba(56, 189, 248, 0.18);
@@ -112,15 +116,15 @@
       color: var(--muted);
     }
 
-    /* Sticky Tabs */
+    /* Sticky 3x2 Tabs */
     .tabs {
       position: sticky;
       top: 10px;
       z-index: 20;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 5px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 6px;
       margin-bottom: 14px;
       backdrop-filter: blur(10px);
     }
@@ -131,8 +135,8 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
-      padding: 9px 4px;
-      border-radius: 11px;
+      padding: 8px 4px;
+      border-radius: 10px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
@@ -204,7 +208,7 @@
     }
     .link-btn.secondary { color: var(--muted); }
 
-    /* Accordion Day Cards */
+    /* Accordion Cards */
     .stack { display: flex; flex-direction: column; gap: 10px; }
 
     details.day-card {
@@ -250,6 +254,7 @@
     }
     .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger-text); }
     .badge-tip { background: var(--tip-bg); color: var(--tip-text); }
     .badge-v2 { background: var(--v2-bg); color: var(--v2-text); }
 
@@ -314,8 +319,19 @@
       color: var(--text);
       font-size: 12.5px;
     }
+    .danger-box {
+      background: var(--danger-bg);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .danger-box p {
+      margin: 0;
+      color: var(--danger-text);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
 
-    /* Info Cards for Transport / Payment */
+    /* Guide Cards */
     .guide-card {
       padding: 16px;
     }
@@ -350,6 +366,22 @@
     .sub-box-title {
       font-size: 13px;
       font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text);
     }
 
@@ -392,23 +424,25 @@
           <p class="eyebrow">SEOUL WINTER TRIP ・ 8天7夜</p>
           <h1>首爾行程總覽（1/28 – 2/4）</h1>
         </div>
-        <span class="season-pill">❄️ V1 / V2 比較</span>
+        <span class="season-pill">❄️ V1 / V2 完整版</span>
       </div>
       <p class="hero-desc">
-        可一鍵切換「V2 冬季優化版」與「V1 原始行程」，點擊每日卡片展開順遊動線、交通搭法與提醒，方便旅伴一起討論決定！
+        包含行程比較、交通、消費、必買＆美食、韓國禮節與行前清單，直接傳給旅伴用手機一起看！
       </p>
     </header>
 
+    <!-- 3x2 Sticky Navigation -->
     <nav class="card tabs" aria-label="分頁導覽">
       <button type="button" class="tab-btn active" data-tab="itinerary">📅 行程</button>
       <button type="button" class="tab-btn" data-tab="transport">🚇 交通</button>
       <button type="button" class="tab-btn" data-tab="payment">💳 消費</button>
+      <button type="button" class="tab-btn" data-tab="shopping">🛍️ 必買美食</button>
+      <button type="button" class="tab-btn" data-tab="etiquette">🙏 禮節注意</button>
       <button type="button" class="tab-btn" data-tab="checklist">✅ 清單</button>
     </nav>
 
     <!-- TAB 1: ITINERARY -->
     <section id="panel-itinerary" class="panel active">
-      <!-- Version Switcher -->
       <div class="card version-card">
         <div class="version-switch" role="tablist" aria-label="行程版本切換">
           <button type="button" class="ver-btn active" data-version="v2">✨ V2 冬季優化版（推薦）</button>
@@ -504,7 +538,113 @@
       </div>
     </section>
 
-    <!-- TAB 4: CHECKLIST -->
+    <!-- TAB 4: SHOPPING & FOOD -->
+    <section id="panel-shopping" class="panel">
+      <div class="stack">
+        <div class="card guide-card">
+          <h2>💄 Olive Young 必買（明洞旗艦店／弘大）</h2>
+          <p>單筆滿 ₩15,000 帶護照直接現場退稅！</p>
+          <ul>
+            <li><strong>保濕補水（冬天超需要）：</strong>Torriden 玻尿酸精華／面膜、Biodance 膠原蛋白過夜面膜、Mediheal 保濕棉片。</li>
+            <li><strong>護唇／護手：</strong>Torriden 護唇膏、Bring Green 竹子護唇膏。</li>
+            <li><strong>熱賣零食：</strong>Delight Project 低卡貝果餅乾（大蒜奶油、蜂蜜奶油口味必囤！）。</li>
+          </ul>
+        </div>
+
+        <div class="card guide-card">
+          <h2>🛒 樂天超市／明洞必買伴手禮</h2>
+          <ul>
+            <li><strong>經典零食：</strong>HBAF 杏仁果（蜂蜜奶油、芥末、烤玉米）、海苔酥／海苔脆片、Market O 布朗尼、CW 大蒜麵包餅乾。</li>
+            <li><strong>泡麵推薦：</strong>不倒翁起司拉麵、農心安城湯麵、芝麻拉麵（⚠️ 選無肉塊調理包，避免海關風險）。</li>
+            <li><strong>當地限定喝：</strong>賓格瑞香蕉／草莓牛奶、延世大學生乳包（CU 超商限定，冬天超搶手！）。</li>
+          </ul>
+          <div class="danger-box" style="margin-top:10px;">
+            <p>🚨 海關紅線：任何肉乾、香腸、含肉塊／肉鬆食品、新鮮水果（草莓）都嚴禁帶回台灣！違規罰款新台幣 20 萬元起。</p>
+          </div>
+        </div>
+
+        <div class="card guide-card">
+          <h2>✨ 聖水洞／現代百貨必逛潮牌＆香氛</h2>
+          <div class="tag-row">
+            <span class="tag">Tamburins 香氛/護手霜</span>
+            <span class="tag">Nonfiction 香氛</span>
+            <span class="tag">Granhand 手工香氛</span>
+            <span class="tag">Matin Kim 飾品包款</span>
+            <span class="tag">emis 棒球帽</span>
+            <span class="tag">Mardi Mercredi 小雛菊</span>
+            <span class="tag">Stand Oil 包包</span>
+          </div>
+        </div>
+
+        <div class="card guide-card">
+          <h2>🍲 冬天必吃韓國特色料理（行程外加碼推薦）</h2>
+          <div class="sub-box">
+            <div class="sub-box-title">❄️ 1–2 月冬季限定必吃</div>
+            <p style="margin:4px 0 0;"><strong>韓國冬日大草莓！</strong>1–2 月正值盛產期又甜又便宜，一定要在望遠市場或超市買一盒回飯店吃（記得吃光，不能帶回台灣）。</p>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">🔥 暖胃湯鍋＆宵夜</div>
+            <ul style="margin-top:4px;">
+              <li><strong>馬鈴薯排骨湯（감자탕）：</strong>冷天喝一碗微辣濃郁排骨湯超幸福（弘大一代祖傳馬鈴薯排骨湯 24 小時營業）。</li>
+              <li><strong>雪濃湯（설렁탕）：</strong>清甜不辣牛骨湯，非常適合當早餐或長輩／不吃辣旅伴。</li>
+              <li><strong>街頭暖呼呼小吃：</strong>糖餅（호떡）、熱魚板湯（어묵）、紅豆／奶油鯽魚餅（붕어빵）。</li>
+              <li><strong>宵夜必點：</strong>韓式炸雞（BHC 起司球＋炸雞、橋村蜂蜜炸雞、Puradak 黑蒜炸雞）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ETIQUETTE & TIPS -->
+    <section id="panel-etiquette" class="panel">
+      <div class="stack">
+        <div class="card guide-card">
+          <h2>🍽️ 韓國餐廳與用餐禮節</h2>
+          <ul>
+            <li><strong>不端起碗吃飯：</strong>韓國習慣把飯碗／湯碗放在桌上，用湯匙舀著吃、筷子只用來夾菜（端碗會被覺得不禮貌）。</li>
+            <li><strong>共食低消規定：</strong>烤肉店、鍋物店多規定「<strong>至少點 2 人份起</strong>」；咖啡廳通常是「<strong>每人低消一杯飲料</strong>」。</li>
+            <li><strong>自助式居多：</strong>餐具與紙巾常藏在<strong>桌子側邊抽屜</strong>；就算零下 10 度，餐廳仍多提供冰水且需自助取用。</li>
+            <li><strong>櫃檯結帳＆免小費：</strong>吃完飯直接拿帳單去門口櫃檯結帳即可；韓國<strong>沒有小費文化</strong>。</li>
+            <li><strong>遞東西用雙手：</strong>結帳遞卡、收找零或與長輩碰杯時，稍微用雙手（或一手輕托手肘）最有禮貌。</li>
+          </ul>
+        </div>
+
+        <div class="card guide-card">
+          <h2>🚇 地鐵、公車與公共場合大忌</h2>
+          <div class="sub-box">
+            <div class="sub-box-head">
+              <span class="sub-box-title">1. 博愛座＆孕婦座「空著也別坐」</span>
+              <span class="badge badge-danger">非常重要</span>
+            </div>
+            <p style="margin:0;">地鐵每節車廂兩端深色座位（老弱病殘專座）與粉紅色「孕婦專座」即使整車很空也<strong>千萬不要坐</strong>，很容易被當地長輩當場大聲糾正！</p>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-head">
+              <span class="sub-box-title">2. 公車禁帶手搖飲／熱咖啡</span>
+              <span class="badge badge-warn">容易踩雷</span>
+            </div>
+            <p style="margin:0;">首爾公車禁止攜帶「無法完全密封」的飲料杯（例如超商或咖啡廳的塑膠杯、紙杯）上車，司機會直接拒載。</p>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">3. 街頭垃圾桶很少＆垃圾分類</div>
+            <p style="margin:4px 0 0;">首爾路上很難找到垃圾桶，建議隨身帶一個小塑膠袋裝垃圾，回地鐵站或飯店再丟。</p>
+          </div>
+        </div>
+
+        <div class="card guide-card">
+          <h2>❄️ 冬季首爾其他必知注意事項</h2>
+          <ul>
+            <li><strong>洋蔥式穿法（超重要！）：</strong>室外 -10°C，但地鐵與室內暖氣常開到 25°C 超級熱！建議「<strong>好穿脫的厚羽絨長外套＋內搭薄長袖／發熱衣</strong>」，千萬別穿太厚難脫的毛衣。</li>
+            <li><strong>極度乾燥保濕：</strong>冬天首爾非常乾、室內又有地暖，務必帶<strong>護唇膏、護手霜、保濕乳液</strong>，晚上怕喉嚨乾可在床頭放一條濕毛巾。</li>
+            <li><strong>電壓與插頭（220V 雙圓孔）：</strong>需準備韓國雙圓孔轉接頭（Type C / F）。手機與筆電充電器通常支援國際電壓，但<strong>台灣吹風機／電棒捲</strong>若無 100–240V 標示千萬別插，會直接燒壞！</li>
+            <li><strong>手機掉電變快：</strong>零下氣溫手機電池容易瞬間掉電甚至自動關機，務必隨身帶<strong>行動電源</strong>，沒拍照時把手機放內袋保暖。</li>
+            <li><strong>緊急聯絡：</strong>韓國旅遊諮詢熱線 <strong>1330</strong>（24 小時有中文服務，迷路或消費糾紛都能打）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: CHECKLIST -->
     <section id="panel-checklist" class="panel">
       <div class="card guide-card">
         <h2>✅ 行前確認清單（本機自動記憶）</h2>
@@ -563,7 +703,7 @@
           badgeType: "v2",
           badgeText: "✨ V2 室內避寒",
           route: [
-            "中午：望遠市場掃街（週六小吃最齊全：炸雞丁、糖餅、可樂餅）",
+            "中午：望遠市場掃街（週六小吃最齊全：炸雞丁、糖餅、可樂餅、冬季草莓）",
             "下午：汝矣島現代百貨（The Hyundai Seoul）吹暖氣逛韓國最潮室內森林百貨（若出大太陽無風也可彈性改去漢江邊吃泡麵）",
             "傍晚：延南洞小店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
           ],
@@ -779,18 +919,16 @@
       "預訂 Day 5（2/1）南怡島＋晨靜樹木園一日遊",
       "準備海外回饋 > 1.5% 的實體信用卡（VISA / Mastercard）",
       "準備少量台幣現鈔（到弘大／明洞換約 ₩100,000–₩150,000）",
-      "準備網卡／eSIM 與韓國轉接頭（雙圓孔 220V）",
-      "冬季保暖：防風羽絨衣、毛帽、手套、圍巾、暖暖包、防滑好走的鞋",
+      "準備網卡／eSIM、行動電源與韓國轉接頭（雙圓孔 220V）",
+      "冬季保暖與保濕：洋蔥式穿搭、羽絨外套、毛帽手套、護唇膏、護手霜",
       "護照正本隨身帶（單筆滿 ₩15,000 現場即時退稅必備）"
     ];
 
     const daysList = document.getElementById("days-list");
     const versionNote = document.getElementById("version-note");
     const verBtns = document.querySelectorAll(".ver-btn");
-    let currentVersion = "v2";
 
     function renderDays(ver) {
-      currentVersion = ver;
       versionNote.innerHTML = versionNotes[ver];
       verBtns.forEach(b => b.classList.toggle("active", b.dataset.version === ver));
       daysList.innerHTML = "";
@@ -835,15 +973,12 @@
       });
     }
 
-    // Initial render
     renderDays("v2");
 
-    // Version Switch
     verBtns.forEach(btn => {
       btn.addEventListener("click", () => renderDays(btn.dataset.version));
     });
 
-    // Expand / Collapse
     document.getElementById("expand-all").addEventListener("click", () => {
       document.querySelectorAll("details.day-card").forEach(d => d.open = true);
     });
@@ -851,7 +986,6 @@
       document.querySelectorAll("details.day-card").forEach(d => d.open = false);
     });
 
-    // Tabs
     const tabBtns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".panel");
     tabBtns.forEach(btn => {
@@ -859,11 +993,11 @@
         const target = btn.dataset.tab;
         tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === target));
         panels.forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    // Checklist with localStorage
-    const STORAGE_KEY = "seoul_trip_2027_checklist_v2";
+    const STORAGE_KEY = "seoul_trip_2027_checklist_v3";
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
 
