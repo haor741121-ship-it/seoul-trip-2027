@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
-  <title>首爾 8 日冬遊（1/28–2/4）完整攻略・V1 / V2 比較版</title>
+  <title>首爾 8 日冬遊（1/28–2/4）隨身攻略</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -14,7 +14,7 @@
       --text: #0f172a;
       --muted: #475569;
       --primary: #2563eb;
-      --primary-soft: rgba(37, 99, 235, 0.12);
+      --primary-soft: rgba(37, 99, 235, 0.11);
       --primary-text: #ffffff;
       --ok-bg: rgba(16, 185, 129, 0.12);
       --ok-text: #047857;
@@ -68,7 +68,7 @@
     .container {
       max-width: 540px;
       margin: 0 auto;
-      padding: 16px 14px 48px;
+      padding: 14px 14px 88px;
     }
 
     .card {
@@ -78,10 +78,48 @@
       box-shadow: var(--shadow);
     }
 
-    /* Header */
-    .hero {
-      padding: 18px;
+    /* Sticky Subpage Top Bar */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
       margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+    }
+    .topbar.show { display: flex; }
+    .back-home-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Home Hero */
+    .hero {
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
     }
     .hero-top {
       display: flex;
@@ -92,67 +130,146 @@
     .eyebrow {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--primary);
+      letter-spacing: 0.08em;
+      opacity: 0.85;
       margin: 0 0 4px;
     }
-    h1 {
-      font-size: 20px;
+    .hero h1 {
+      font-size: 21px;
       line-height: 1.3;
       margin: 0;
     }
     .season-pill {
       flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .hero-desc {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+
+    /* Quick Action Strip on Home */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .quick-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quick-btn:active { transform: scale(0.98); }
+    .quick-icon {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .quick-label {
+      font-size: 13px;
+      font-weight: 800;
+      display: block;
+    }
+    .quick-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* Home Menu Grid */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .menu-card {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 15px 14px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.12s;
+    }
+    .menu-card:active { transform: scale(0.98); }
+    .menu-emoji { font-size: 24px; line-height: 1; }
+    .menu-title { font-size: 14.5px; font-weight: 800; }
+    .menu-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+    .checklist-banner {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .checklist-banner:active { transform: scale(0.99); }
+    .progress-pill {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
-    }
-    .hero-desc {
-      margin: 10px 0 0;
-      font-size: 13px;
-      color: var(--muted);
+      flex-shrink: 0;
     }
 
-    /* Sticky 3x2 Tabs */
-    .tabs {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      padding: 6px;
-      margin-bottom: 14px;
-      backdrop-filter: blur(10px);
-    }
-    .tab-btn {
+    /* Floating Home Button */
+    .fab-home {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 40;
       appearance: none;
       border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 4px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .tab-btn.active {
       background: var(--primary);
       color: var(--primary-text);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .fab-home:active { transform: scale(0.96); }
 
     /* Version Switcher */
-    .version-card {
-      padding: 12px;
-      margin-bottom: 12px;
-    }
+    .version-card { padding: 12px; margin-bottom: 12px; }
     .version-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -172,7 +289,6 @@
       padding: 8px 6px;
       border-radius: 9px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
     }
     .ver-btn.active {
       background: var(--card);
@@ -208,12 +324,10 @@
     }
     .link-btn.secondary { color: var(--muted); }
 
-    /* Accordion Cards */
+    /* Stack & Accordion */
     .stack { display: flex; flex-direction: column; gap: 10px; }
 
-    details.day-card {
-      overflow: hidden;
-    }
+    details.day-card { overflow: hidden; }
     details.day-card > summary {
       list-style: none;
       cursor: pointer;
@@ -241,11 +355,7 @@
       background: var(--primary-soft);
       color: var(--primary);
     }
-    .day-date {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .day-date { font-size: 12px; font-weight: 600; color: var(--muted); }
     .badge {
       font-size: 11px;
       font-weight: 700;
@@ -258,15 +368,8 @@
     .badge-tip { background: var(--tip-bg); color: var(--tip-text); }
     .badge-v2 { background: var(--v2-bg); color: var(--v2-text); }
 
-    .day-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .day-food {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .day-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .day-food { font-size: 12px; color: var(--muted); }
 
     .chevron {
       width: 20px;
@@ -285,18 +388,28 @@
       flex-direction: column;
       gap: 12px;
     }
-    .section-label {
-      font-size: 12px;
-      font-weight: 800;
-      margin: 0 0 6px;
-      color: var(--text);
-    }
-    .route-list {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-    }
+    .section-label { font-size: 12px; font-weight: 800; margin: 0 0 6px; color: var(--text); }
+    .route-list { margin: 0; padding-left: 18px; color: var(--muted); }
     .route-list li { margin-bottom: 4px; }
+
+    /* Naver Map Pills */
+    .map-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
 
     .info-box {
       background: var(--surface);
@@ -304,50 +417,26 @@
       border-radius: 12px;
       padding: 11px 13px;
     }
-    .info-box p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12.5px;
-    }
+    .info-box p { margin: 0; color: var(--muted); font-size: 12.5px; }
     .tip-box {
       background: var(--primary-soft);
       border-radius: 12px;
       padding: 11px 13px;
     }
-    .tip-box p {
-      margin: 0;
-      color: var(--text);
-      font-size: 12.5px;
-    }
+    .tip-box p { margin: 0; color: var(--text); font-size: 12.5px; }
     .danger-box {
       background: var(--danger-bg);
       border-radius: 12px;
       padding: 11px 13px;
     }
-    .danger-box p {
-      margin: 0;
-      color: var(--danger-text);
-      font-size: 12.5px;
-      font-weight: 600;
-    }
+    .danger-box p { margin: 0; color: var(--danger-text); font-size: 12.5px; font-weight: 600; }
 
     /* Guide Cards */
-    .guide-card {
-      padding: 16px;
-    }
-    .guide-card h2 {
-      font-size: 15px;
-      margin: 0 0 10px;
-    }
-    .guide-card p, .guide-card li {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .guide-card { padding: 16px; }
+    .guide-card h2 { font-size: 15px; margin: 0 0 10px; }
+    .guide-card p, .guide-card li { font-size: 13px; color: var(--muted); }
     .guide-card strong { color: var(--text); }
-    .guide-card ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-    }
+    .guide-card ul { margin: 6px 0 0; padding-left: 18px; }
     .guide-card li { margin-bottom: 6px; }
     .sub-box {
       background: var(--surface);
@@ -363,19 +452,9 @@
       gap: 8px;
       margin-bottom: 4px;
     }
-    .sub-box-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .sub-box-title { font-size: 13px; font-weight: 700; color: var(--text); }
 
-    /* Tags */
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tag {
       font-size: 11.5px;
       padding: 3px 9px;
@@ -384,6 +463,71 @@
       border: 1px solid var(--border);
       color: var(--text);
     }
+
+    /* Forms & Buttons */
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-text); width: 100%; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--ok-bg); color: var(--ok-text); }
+    .btn-block { width: 100%; margin-top: 8px; }
+
+    /* Korean Phrase Cards */
+    .phrase-grid { display: flex; flex-direction: column; gap: 8px; }
+    .phrase-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .phrase-zh { font-size: 13px; font-weight: 700; color: var(--text); }
+    .phrase-ko { font-size: 15px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .phrase-rom { font-size: 11.5px; color: var(--muted); }
 
     /* Checklist */
     .check-item {
@@ -403,48 +547,162 @@
       accent-color: var(--primary);
       flex-shrink: 0;
     }
-    .check-item.done span {
-      text-decoration: line-through;
-      opacity: 0.6;
+    .check-item.done span { text-decoration: line-through; opacity: 0.6; }
+
+    /* Fullscreen Big-Text Modal (Driver / Korean Card) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+    .modal-sub { font-size: 13px; color: #475569; margin: 0 0 8px; font-weight: 700; }
+    .modal-ko { font-size: 28px; font-weight: 900; line-height: 1.35; margin: 10px 0; color: #0f172a; word-break: keep-all; }
+    .modal-extra { font-size: 16px; font-weight: 700; color: #1e293b; margin: 8px 0 0; }
+    .modal-close {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    footer {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 24px;
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
     }
+    .toast.show { opacity: 1; }
+
+    footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 24px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="card hero">
-      <div class="hero-top">
-        <div>
-          <p class="eyebrow">SEOUL WINTER TRIP ・ 8天7夜</p>
-          <h1>首爾行程總覽（1/28 – 2/4）</h1>
+    <!-- Sticky Subpage Header -->
+    <div id="topbar" class="card topbar">
+      <button type="button" class="back-home-btn" onclick="goHome()">← 回首頁</button>
+      <h2 id="topbar-title" class="topbar-title">首頁</h2>
+      <span style="width:68px;"></span>
+    </div>
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view active">
+      <header class="card hero">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">SEOUL WINTER TRIP ・ 8天7夜</p>
+            <h1>首爾冬遊隨身攻略</h1>
+          </div>
+          <span class="season-pill">1/28 – 2/4</span>
         </div>
-        <span class="season-pill">❄️ V1 / V2 完整版</span>
+        <p class="hero-desc">
+          專為手機設計的旅伴共享手冊：V1/V2 行程比較、地圖導航、自訂飯店韓文司機卡與行前清單。
+        </p>
+      </header>
+
+      <!-- Quick Emergency Tools -->
+      <div class="quick-strip">
+        <button type="button" class="quick-btn" onclick="openDriverModal()">
+          <span class="quick-icon">🚕</span>
+          <span>
+            <span class="quick-label">給司機看飯店</span>
+            <span class="quick-sub">韓文大字卡</span>
+          </span>
+        </button>
+        <button type="button" class="quick-btn" onclick="navigate('etiquette', '🙏 禮節＆韓文救急卡', 'korean-section')">
+          <span class="quick-icon">🗣️</span>
+          <span>
+            <span class="quick-label">韓文救急卡</span>
+            <span class="quick-sub">點餐退稅直接指</span>
+          </span>
+        </button>
       </div>
-      <p class="hero-desc">
-        包含行程比較、交通、消費、必買＆美食、韓國禮節與行前清單，直接傳給旅伴用手機一起看！
-      </p>
-    </header>
 
-    <!-- 3x2 Sticky Navigation -->
-    <nav class="card tabs" aria-label="分頁導覽">
-      <button type="button" class="tab-btn active" data-tab="itinerary">📅 行程</button>
-      <button type="button" class="tab-btn" data-tab="transport">🚇 交通</button>
-      <button type="button" class="tab-btn" data-tab="payment">💳 消費</button>
-      <button type="button" class="tab-btn" data-tab="shopping">🛍️ 必買美食</button>
-      <button type="button" class="tab-btn" data-tab="etiquette">🙏 禮節注意</button>
-      <button type="button" class="tab-btn" data-tab="checklist">✅ 清單</button>
-    </nav>
+      <!-- Main 6-Card Menu -->
+      <div class="home-grid">
+        <button type="button" class="menu-card" onclick="navigate('itinerary', '📅 每日行程')">
+          <span class="menu-emoji">📅</span>
+          <span class="menu-title">每日行程</span>
+          <span class="menu-desc">V1 / V2 切換、動線與 Naver Map</span>
+        </button>
 
-    <!-- TAB 1: ITINERARY -->
-    <section id="panel-itinerary" class="panel active">
+        <button type="button" class="menu-card" onclick="navigate('flight', '✈️ 航班＆住宿')">
+          <span class="menu-emoji">✈️</span>
+          <span class="menu-title">航班＆住宿</span>
+          <span class="menu-desc">自訂輸入、翻譯韓文與分享旅伴</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigate('transport', '🚇 交通＆必裝 App')">
+          <span class="menu-emoji">🚇</span>
+          <span class="menu-title">交通＆App</span>
+          <span class="menu-desc">機場快線、交通卡與 5 大必裝 App</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigate('payment', '💳 消費＆退稅')">
+          <span class="menu-emoji">💳</span>
+          <span class="menu-title">消費＆退稅</span>
+          <span class="menu-desc">信用卡 / WOWPASS / 現金配比</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigate('shopping', '🛍️ 必買＆美食')">
+          <span class="menu-emoji">🛍️</span>
+          <span class="menu-title">必買＆美食</span>
+          <span class="menu-desc">Olive Young、伴手禮、冬日料理</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigate('etiquette', '🙏 禮節＆注意')">
+          <span class="menu-emoji">🙏</span>
+          <span class="menu-title">禮節＆注意</span>
+          <span class="menu-desc">韓國大忌、入境飛航新制與救急卡</span>
+        </button>
+      </div>
+
+      <!-- Checklist Progress Banner -->
+      <button type="button" class="checklist-banner" onclick="navigate('checklist', '✅ 行前確認清單')">
+        <div>
+          <div style="font-size:14.5px; font-weight:800;">✅ 行前確認清單</div>
+          <div style="font-size:12px; color:var(--muted);">電子入境卡、保險、行動電源與保暖小物</div>
+        </div>
+        <span id="home-progress" class="progress-pill">0 / 12</span>
+      </button>
+    </section>
+
+    <!-- ==================== VIEW: ITINERARY ==================== -->
+    <section id="view-itinerary" class="view">
       <div class="card version-card">
-        <div class="version-switch" role="tablist" aria-label="行程版本切換">
+        <div class="version-switch" role="tablist">
           <button type="button" class="ver-btn active" data-version="v2">✨ V2 冬季優化版（推薦）</button>
           <button type="button" class="ver-btn" data-version="v1">📋 V1 原始行程</button>
         </div>
@@ -452,7 +710,7 @@
       </div>
 
       <div class="toolbar">
-        <span>點擊日期展開詳情</span>
+        <span>點擊日期展開（含 Naver Map 按鈕）</span>
         <div class="toolbar-actions">
           <button type="button" class="link-btn" id="expand-all">全部展開</button>
           <span>|</span>
@@ -462,8 +720,62 @@
       <div id="days-list" class="stack"></div>
     </section>
 
-    <!-- TAB 2: TRANSPORT -->
-    <section id="panel-transport" class="panel">
+    <!-- ==================== VIEW: FLIGHT & HOTEL ==================== -->
+    <section id="view-flight" class="view">
+      <div class="stack">
+        <div class="card guide-card">
+          <h2>🏨 住宿飯店資訊（通用自訂版）</h2>
+          <p style="margin-bottom:12px;">輸入飯店資訊後可一鍵用 Papago 翻譯或 Naver Map 查官方韓文地址，存好即可產生「給計程車司機看的韓文大字卡」！</p>
+
+          <div class="field">
+            <label for="hotel-name">飯店名稱（中文或英文）</label>
+            <input id="hotel-name" type="text" placeholder="例：弘大 L7 飯店 / L7 Hongdae" />
+          </div>
+          <div class="field">
+            <label for="hotel-addr">飯店地址（中文或英文，用來翻譯／搜尋）</label>
+            <input id="hotel-addr" type="text" placeholder="例：首爾市麻浦區楊花路 141" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-green" onclick="translateToKorean()">🔤 Papago 翻成韓文</button>
+            <button type="button" class="btn btn-secondary" onclick="searchHotelOnNaver()">🗺️ Naver 查韓文地址</button>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="hotel-ko">飯店韓文名稱＆韓文地址（貼在這裡給司機看）</label>
+            <textarea id="hotel-ko" rows="2" placeholder="例：L7 홍대 / 서울 마포구 양화로 141"></textarea>
+          </div>
+          <div class="field">
+            <label for="hotel-phone">飯店電話（選填，填入境卡常用）</label>
+            <input id="hotel-phone" type="text" placeholder="例：+82-2-2289-1000" />
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="openDriverModal()">🚕 全螢幕放大給計程車司機看</button>
+        </div>
+
+        <div class="card guide-card">
+          <h2>✈️ 航班與訂房備忘</h2>
+          <div class="field">
+            <label for="flight-out">去程班機（1/28）</label>
+            <input id="flight-out" type="text" placeholder="例：CI260 松山 09:25 → 金浦 12:50（託運 23kg）" />
+          </div>
+          <div class="field">
+            <label for="flight-back">回程班機（2/4）</label>
+            <input id="flight-back" type="text" placeholder="例：CI261 金浦 13:50 → 松山 15:35" />
+          </div>
+          <div class="field">
+            <label for="trip-memo">其他備忘（訂房代號／一日團集合點）</label>
+            <textarea id="trip-memo" rows="2" placeholder="例：弘大入口站 4 號出口 08:20 集合"></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="saveTripInfo()">💾 儲存到本機</button>
+          <button type="button" class="btn btn-secondary btn-block" onclick="copyShareUrl()">🔗 複製「含飯店＆航班」分享網址給旅伴</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TRANSPORT ==================== -->
+    <section id="view-transport" class="view">
       <div class="stack">
         <div class="card guide-card">
           <h2>✈️ 機場 ↔ 市區怎麼搭？</h2>
@@ -494,33 +806,32 @@
         </div>
 
         <div class="card guide-card">
-          <h2>📱 必裝交通 App 與叫車</h2>
+          <h2>📱 韓國 5 大必裝 App</h2>
           <ul>
-            <li><strong>Naver Map（必裝）：</strong>支援繁體中文！韓國因法規限制，Google Maps 無法導航步行與精準地鐵轉乘，請一律用 Naver Map。</li>
-            <li><strong>Uber（原 UT）：</strong>冬天太冷或 3–4 人分攤直接叫計程車很划算，用台灣帳號綁台灣信用卡即可直接叫車。</li>
-            <li><strong>省力轉乘：</strong>Naver Map 會提示最快轉乘車廂門號（如 5-2），照著搭可少走很多地鐵長廊。</li>
+            <li><strong>Naver Map（必裝）：</strong>支援繁體中文！韓國因法規限制，Google Maps 無法導航步行與精準地鐵轉乘，請一律用 Naver Map（會提示最快轉乘車廂門號）。</li>
+            <li><strong>Papago（必裝）：</strong>韓國最強翻譯 App，<strong>拍照翻譯韓文菜單</strong>比 Google 翻譯準非常多！</li>
+            <li><strong>Uber（原 UT）：</strong>冬天太冷或 3–4 人分攤直接叫計程車很划算，用台灣帳號綁台灣信用卡即可叫車。</li>
+            <li><strong>CatchTable（國際版）：</strong>聖水洞、弘大、益善洞熱門名店線上抽號碼牌與訂位，冬天免在路邊吹風排隊。</li>
+            <li><strong>WOWPASS App：</strong>即時查餘額、看刷卡明細、掉卡一鍵鎖卡。</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: PAYMENT -->
-    <section id="panel-payment" class="panel">
+    <!-- ==================== VIEW: PAYMENT ==================== -->
+    <section id="view-payment" class="view">
       <div class="stack">
         <div class="card guide-card">
           <h2>🏆 黃金消費配比：信用卡 70% ＋ WOWPASS 20% ＋ 現金 10%</h2>
           <p>韓國是高度無現金社會，95% 以上店家都可刷卡，不需要換大筆韓元現鈔。</p>
-
           <div class="sub-box">
             <div class="sub-box-title">1. 台灣海外高回饋實體信用卡（主力）</div>
-            <p style="margin:4px 0 0;">選海外回饋 <strong>大於 1.5%</strong> 的 VISA / Mastercard（如 2.5%～3% 以上日韓加碼卡），匯率好又賺回饋。餐廳、百貨、Olive Young、明洞餃子、Uber 都直接刷。</p>
+            <p style="margin:4px 0 0;">選海外回饋 <strong>大於 1.5%</strong> 的 VISA / Mastercard（如 2.5%～3% 以上日韓加碼卡），匯率好又賺回饋。</p>
           </div>
-
           <div class="sub-box">
             <div class="sub-box-title">2. WOWPASS 卡（神隊友備援）</div>
             <p style="margin:4px 0 0;">結合「韓國本地簽帳卡＋T-money」。在弘大／明洞機台可直接投台幣換韓元入卡；遇到自助點餐機或海外卡刷不過時，刷這張幾乎 100% 過關。</p>
           </div>
-
           <div class="sub-box">
             <div class="sub-box-title">3. 韓元現金（每人約 ₩100,000～₩150,000）</div>
             <p style="margin:4px 0 0;">留給 <strong>望遠市場小吃、孔德煎餅市場、路邊攤、T-money 加值</strong>。帶少量台幣到弘大／明洞換錢所換即可。</p>
@@ -538,25 +849,25 @@
       </div>
     </section>
 
-    <!-- TAB 4: SHOPPING & FOOD -->
-    <section id="panel-shopping" class="panel">
+    <!-- ==================== VIEW: SHOPPING & FOOD ==================== -->
+    <section id="view-shopping" class="view">
       <div class="stack">
         <div class="card guide-card">
           <h2>💄 Olive Young 必買（明洞旗艦店／弘大）</h2>
           <p>單筆滿 ₩15,000 帶護照直接現場退稅！</p>
           <ul>
-            <li><strong>保濕補水（冬天超需要）：</strong>Torriden 玻尿酸精華／面膜、Biodance 膠原蛋白過夜面膜、Mediheal 保濕棉片。</li>
+            <li><strong>保濕補水（冬天必備）：</strong>Torriden 玻尿酸精華／面膜、Biodance 膠原蛋白過夜面膜、Mediheal 保濕棉片。</li>
             <li><strong>護唇／護手：</strong>Torriden 護唇膏、Bring Green 竹子護唇膏。</li>
-            <li><strong>熱賣零食：</strong>Delight Project 低卡貝果餅乾（大蒜奶油、蜂蜜奶油口味必囤！）。</li>
+            <li><strong>熱賣零食：</strong>Delight Project 低卡貝果餅乾（大蒜奶油、蜂蜜奶油口味必囤）。</li>
           </ul>
         </div>
 
         <div class="card guide-card">
           <h2>🛒 樂天超市／明洞必買伴手禮</h2>
           <ul>
-            <li><strong>經典零食：</strong>HBAF 杏仁果（蜂蜜奶油、芥末、烤玉米）、海苔酥／海苔脆片、Market O 布朗尼、CW 大蒜麵包餅乾。</li>
-            <li><strong>泡麵推薦：</strong>不倒翁起司拉麵、農心安城湯麵、芝麻拉麵（⚠️ 選無肉塊調理包，避免海關風險）。</li>
-            <li><strong>當地限定喝：</strong>賓格瑞香蕉／草莓牛奶、延世大學生乳包（CU 超商限定，冬天超搶手！）。</li>
+            <li><strong>經典零食：</strong>HBAF 杏仁果、海苔酥／海苔脆片、Market O 布朗尼、CW 大蒜麵包餅乾。</li>
+            <li><strong>泡麵推薦：</strong>不倒翁起司拉麵、農心安城湯麵、芝麻拉麵（⚠️ 選無肉塊調理包）。</li>
+            <li><strong>當地限定喝：</strong>賓格瑞香蕉／草莓牛奶、CU 超商延世大學生乳包。</li>
           </ul>
           <div class="danger-box" style="margin-top:10px;">
             <p>🚨 海關紅線：任何肉乾、香腸、含肉塊／肉鬆食品、新鮮水果（草莓）都嚴禁帶回台灣！違規罰款新台幣 20 萬元起。</p>
@@ -566,46 +877,60 @@
         <div class="card guide-card">
           <h2>✨ 聖水洞／現代百貨必逛潮牌＆香氛</h2>
           <div class="tag-row">
-            <span class="tag">Tamburins 香氛/護手霜</span>
+            <span class="tag">Tamburins 香氛</span>
             <span class="tag">Nonfiction 香氛</span>
             <span class="tag">Granhand 手工香氛</span>
-            <span class="tag">Matin Kim 飾品包款</span>
+            <span class="tag">Matin Kim</span>
             <span class="tag">emis 棒球帽</span>
-            <span class="tag">Mardi Mercredi 小雛菊</span>
+            <span class="tag">Mardi Mercredi</span>
             <span class="tag">Stand Oil 包包</span>
           </div>
         </div>
 
         <div class="card guide-card">
-          <h2>🍲 冬天必吃韓國特色料理（行程外加碼推薦）</h2>
+          <h2>🍲 冬天必吃韓國特色料理（加碼推薦）</h2>
           <div class="sub-box">
-            <div class="sub-box-title">❄️ 1–2 月冬季限定必吃</div>
-            <p style="margin:4px 0 0;"><strong>韓國冬日大草莓！</strong>1–2 月正值盛產期又甜又便宜，一定要在望遠市場或超市買一盒回飯店吃（記得吃光，不能帶回台灣）。</p>
+            <div class="sub-box-title">🍓 1–2 月冬季限定必吃：韓國大草莓！</div>
+            <p style="margin:4px 0 0;">正值盛產期又甜又便宜，一定要在望遠市場或超市買一盒回飯店吃（記得當地吃光，不能帶回台灣）。</p>
           </div>
           <div class="sub-box">
             <div class="sub-box-title">🔥 暖胃湯鍋＆宵夜</div>
             <ul style="margin-top:4px;">
-              <li><strong>馬鈴薯排骨湯（감자탕）：</strong>冷天喝一碗微辣濃郁排骨湯超幸福（弘大一代祖傳馬鈴薯排骨湯 24 小時營業）。</li>
-              <li><strong>雪濃湯（설렁탕）：</strong>清甜不辣牛骨湯，非常適合當早餐或長輩／不吃辣旅伴。</li>
-              <li><strong>街頭暖呼呼小吃：</strong>糖餅（호떡）、熱魚板湯（어묵）、紅豆／奶油鯽魚餅（붕어빵）。</li>
-              <li><strong>宵夜必點：</strong>韓式炸雞（BHC 起司球＋炸雞、橋村蜂蜜炸雞、Puradak 黑蒜炸雞）。</li>
+              <li><strong>馬鈴薯排骨湯（감자탕）：</strong>冷天喝熱湯超幸福（弘大一代祖傳 24 小時營業）。</li>
+              <li><strong>雪濃湯（설렁탕）：</strong>清甜不辣牛骨湯，適合早餐或不吃辣旅伴。</li>
+              <li><strong>街頭小吃：</strong>糖餅（호떡）、熱魚板湯（어묵）、鯽魚餅（붕어빵）。</li>
+              <li><strong>宵夜炸雞：</strong>BHC（起司球必點）、橋村蜂蜜炸雞、Puradak 黑蒜炸雞。</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: ETIQUETTE & TIPS -->
-    <section id="panel-etiquette" class="panel">
+    <!-- ==================== VIEW: ETIQUETTE & KOREAN CARDS ==================== -->
+    <section id="view-etiquette" class="view">
       <div class="stack">
+        <div id="korean-section" class="card guide-card">
+          <h2>🗣️ 實用韓文「指指點點」救急卡</h2>
+          <p style="margin-bottom:10px;">點擊任一張卡片即可<strong>全螢幕特大字顯示</strong>，直接給店員看超方便！</p>
+          <div id="phrase-list" class="phrase-grid"></div>
+        </div>
+
+        <div class="card guide-card">
+          <h2>🛂 入出境＆近期飛航新規定</h2>
+          <ul>
+            <li><strong>電子入境卡（e-Arrival Card）：</strong>出發前 3 天內可線上先填，下飛機免排隊手寫紙本入境卡。</li>
+            <li><strong>行動電源飛航新制：</strong>韓國多家航空規定行動電源<strong>不可託運、不可放頭頂行李架</strong>，須隨身放座位前置物袋，且建議裝夾鏈袋或貼絕緣膠帶。</li>
+            <li><strong>旅遊不便險＋旅平險：</strong>1–2 月首爾有機會大雪延誤航班，出發前記得保好。</li>
+          </ul>
+        </div>
+
         <div class="card guide-card">
           <h2>🍽️ 韓國餐廳與用餐禮節</h2>
           <ul>
-            <li><strong>不端起碗吃飯：</strong>韓國習慣把飯碗／湯碗放在桌上，用湯匙舀著吃、筷子只用來夾菜（端碗會被覺得不禮貌）。</li>
-            <li><strong>共食低消規定：</strong>烤肉店、鍋物店多規定「<strong>至少點 2 人份起</strong>」；咖啡廳通常是「<strong>每人低消一杯飲料</strong>」。</li>
-            <li><strong>自助式居多：</strong>餐具與紙巾常藏在<strong>桌子側邊抽屜</strong>；就算零下 10 度，餐廳仍多提供冰水且需自助取用。</li>
-            <li><strong>櫃檯結帳＆免小費：</strong>吃完飯直接拿帳單去門口櫃檯結帳即可；韓國<strong>沒有小費文化</strong>。</li>
-            <li><strong>遞東西用雙手：</strong>結帳遞卡、收找零或與長輩碰杯時，稍微用雙手（或一手輕托手肘）最有禮貌。</li>
+            <li><strong>不端起碗吃飯：</strong>飯碗／湯碗放桌上用湯匙吃，筷子只用來夾菜。</li>
+            <li><strong>共食低消規定：</strong>烤肉／鍋物多規定<strong>至少點 2 人份起</strong>；咖啡廳通常<strong>每人低消一杯飲料</strong>。</li>
+            <li><strong>自助式居多：</strong>餐具紙巾多在<strong>桌子側邊抽屜</strong>；冰水常需自助倒；吃完去門口櫃檯結帳，<strong>沒有小費文化</strong>。</li>
+            <li><strong>雙手禮貌：</strong>遞卡、收找零或碰杯時可稍微用雙手（或一手輕托手肘）。</li>
           </ul>
         </div>
 
@@ -616,39 +941,39 @@
               <span class="sub-box-title">1. 博愛座＆孕婦座「空著也別坐」</span>
               <span class="badge badge-danger">非常重要</span>
             </div>
-            <p style="margin:0;">地鐵每節車廂兩端深色座位（老弱病殘專座）與粉紅色「孕婦專座」即使整車很空也<strong>千萬不要坐</strong>，很容易被當地長輩當場大聲糾正！</p>
+            <p style="margin:0;">地鐵兩端深色座位與粉紅色「孕婦專座」即使整車很空也<strong>千萬不要坐</strong>，容易被當地長輩當場唸！</p>
           </div>
           <div class="sub-box">
             <div class="sub-box-head">
-              <span class="sub-box-title">2. 公車禁帶手搖飲／熱咖啡</span>
+              <span class="sub-box-title">2. 公車禁帶未密封手搖飲／熱咖啡</span>
               <span class="badge badge-warn">容易踩雷</span>
             </div>
-            <p style="margin:0;">首爾公車禁止攜帶「無法完全密封」的飲料杯（例如超商或咖啡廳的塑膠杯、紙杯）上車，司機會直接拒載。</p>
+            <p style="margin:0;">首爾公車禁止攜帶無法完全密封的飲料杯上車，司機會直接拒載。</p>
           </div>
           <div class="sub-box">
-            <div class="sub-box-title">3. 街頭垃圾桶很少＆垃圾分類</div>
-            <p style="margin:4px 0 0;">首爾路上很難找到垃圾桶，建議隨身帶一個小塑膠袋裝垃圾，回地鐵站或飯店再丟。</p>
+            <div class="sub-box-title">3. 街頭垃圾桶極少</div>
+            <p style="margin:4px 0 0;">建議隨身帶一個小塑膠袋裝垃圾，回地鐵站或飯店再丟。</p>
           </div>
         </div>
 
         <div class="card guide-card">
           <h2>❄️ 冬季首爾其他必知注意事項</h2>
           <ul>
-            <li><strong>洋蔥式穿法（超重要！）：</strong>室外 -10°C，但地鐵與室內暖氣常開到 25°C 超級熱！建議「<strong>好穿脫的厚羽絨長外套＋內搭薄長袖／發熱衣</strong>」，千萬別穿太厚難脫的毛衣。</li>
-            <li><strong>極度乾燥保濕：</strong>冬天首爾非常乾、室內又有地暖，務必帶<strong>護唇膏、護手霜、保濕乳液</strong>，晚上怕喉嚨乾可在床頭放一條濕毛巾。</li>
-            <li><strong>電壓與插頭（220V 雙圓孔）：</strong>需準備韓國雙圓孔轉接頭（Type C / F）。手機與筆電充電器通常支援國際電壓，但<strong>台灣吹風機／電棒捲</strong>若無 100–240V 標示千萬別插，會直接燒壞！</li>
-            <li><strong>手機掉電變快：</strong>零下氣溫手機電池容易瞬間掉電甚至自動關機，務必隨身帶<strong>行動電源</strong>，沒拍照時把手機放內袋保暖。</li>
-            <li><strong>緊急聯絡：</strong>韓國旅遊諮詢熱線 <strong>1330</strong>（24 小時有中文服務，迷路或消費糾紛都能打）。</li>
+            <li><strong>洋蔥式穿法：</strong>室外 -10°C、地鐵與室內暖氣常開到 25°C！穿<strong>好穿脫的厚羽絨外套＋內搭薄長袖／發熱衣</strong>。</li>
+            <li><strong>室內極乾保濕：</strong>必帶護唇膏、護手霜、保濕乳液，睡覺怕乾可在床頭放濕毛巾。</li>
+            <li><strong>電壓 220V 雙圓孔：</strong>需轉接頭；台灣吹風機／電棒捲若無 100–240V 標示千萬別插。</li>
+            <li><strong>低溫手機掉電快：</strong>必帶行動電源，沒拍照時手機放內袋保暖。</li>
+            <li><strong>緊急中文熱線：</strong>韓國旅遊諮詢 <strong>1330</strong>（24 小時中文服務）。</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- TAB 6: CHECKLIST -->
-    <section id="panel-checklist" class="panel">
+    <!-- ==================== VIEW: CHECKLIST ==================== -->
+    <section id="view-checklist" class="view">
       <div class="card guide-card">
         <h2>✅ 行前確認清單（本機自動記憶）</h2>
-        <p style="margin-bottom:12px;">勾選狀態會儲存在你的手機瀏覽器中，方便出發前逐項確認。</p>
+        <p style="margin-bottom:12px;">勾選狀態會儲存在你的手機瀏覽器中，首頁也會同步顯示完成進度。</p>
         <div id="checklist-items" class="stack"></div>
       </div>
     </section>
@@ -656,21 +981,33 @@
     <footer>首爾 8 天 7 夜冬遊攻略 ・ 祝旅途愉快 🇰🇷</footer>
   </div>
 
+  <!-- Floating Always-Accessible Home Button -->
+  <button type="button" id="fab-home" class="fab-home" onclick="handleFab()">🏠 回首頁</button>
+
+  <!-- Fullscreen Big-Text Modal -->
+  <div id="big-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <p id="modal-sub" class="modal-sub"></p>
+      <div id="modal-ko" class="modal-ko"></div>
+      <div id="modal-extra" class="modal-extra"></div>
+      <button type="button" class="modal-close" onclick="closeModal()">關閉</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
   <script>
     const versionNotes = {
       v2: "<strong>V2 冬季優化重點：</strong>① 聖水洞移到週二平日避開大排隊 ② 漢江騎車改汝矣島現代百貨避寒 ③ 月尾島改搭室內海洋列車 ④ 返程加碼金浦機場樂天 Mall。",
-      v1: "<strong>V1 原始行程：</strong>完整保留你原本的 8 天順序與美食，並附上冬季低溫與週末人潮的實戰提醒，方便跟 V2 對照。"
+      v1: "<strong>V1 原始行程：</strong>完整保留原本 8 天順序與美食，並附上冬季低溫與週末人潮的實戰提醒，方便跟 V2 對照。"
     };
 
     const itineraries = {
       v2: [
         {
-          day: "Day 1",
-          date: "1/28（四）",
-          title: "抵達、麻浦、弘大",
-          food: "月火食堂烤肉",
-          badgeType: "ok",
-          badgeText: "✅ 順遊 OK",
+          day: "Day 1", date: "1/28（四）", title: "抵達、麻浦、弘大", food: "月火食堂烤肉",
+          badgeType: "ok", badgeText: "✅ 順遊 OK",
+          maps: [{ label: "弘大入口站", q: "홍대입구역" }, { label: "月火食堂", q: "월화식당" }],
           route: [
             "抵達機場 → 飯店寄放行李／Check-in",
             "下午：弘大入口站換錢所換少量韓元 ＋ 逛弘大商圈",
@@ -680,12 +1017,14 @@
           tips: "第一天排輕鬆逛街＋吃烤肉非常剛好！若要辦 WOWPASS，弘大入口站機台即可直接領卡儲值。"
         },
         {
-          day: "Day 2",
-          date: "1/29（五）",
-          title: "景福宮、北村、三清洞、益善洞",
-          food: "土俗村人蔘雞湯",
-          badgeType: "tip",
-          badgeText: "👟 步行量大",
+          day: "Day 2", date: "1/29（五）", title: "景福宮、北村、三清洞、益善洞", food: "土俗村人蔘雞湯",
+          badgeType: "tip", badgeText: "👟 步行量大",
+          maps: [
+            { label: "景福宮", q: "경복궁" },
+            { label: "土俗村蔘雞湯", q: "토속촌 삼계탕" },
+            { label: "北村韓屋村", q: "북촌한옥마을" },
+            { label: "益善洞", q: "익선동 한옥거리" }
+          ],
           route: [
             "上午：景福宮（10:00 守門將交接儀式）",
             "早午餐：土俗村蔘雞湯（建議 11:00 前到避開排隊）",
@@ -696,58 +1035,61 @@
           tips: "⚠️ 北村韓屋村住宅區實施觀光管制（17:00–翌日 10:00 禁入），務必排在白天！冬天記得穿好走的防滑鞋。"
         },
         {
-          day: "Day 3",
-          date: "1/30（六）",
-          title: "望遠市場、汝矣島現代百貨、延南洞、弘大",
-          food: "市場小吃、弘大豬腳",
-          badgeType: "v2",
-          badgeText: "✨ V2 室內避寒",
+          day: "Day 3", date: "1/30（六）", title: "望遠市場、汝矣島現代百貨、延南洞、弘大", food: "市場小吃、弘大豬腳",
+          badgeType: "v2", badgeText: "✨ V2 室內避寒",
+          maps: [
+            { label: "望遠市場", q: "망원시장" },
+            { label: "汝矣島現代百貨", q: "더현대 서울" },
+            { label: "延南洞", q: "연남동" }
+          ],
           route: [
-            "中午：望遠市場掃街（週六小吃最齊全：炸雞丁、糖餅、可樂餅、冬季草莓）",
-            "下午：汝矣島現代百貨（The Hyundai Seoul）吹暖氣逛韓國最潮室內森林百貨（若出大太陽無風也可彈性改去漢江邊吃泡麵）",
+            "中午：望遠市場掃街（炸雞丁、糖餅、可樂餅、冬季大草莓）",
+            "下午：汝矣島現代百貨（The Hyundai Seoul）吹暖氣逛韓國最潮室內森林百貨",
             "傍晚：延南洞小店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
           ],
-          transport: "地鐵 6 號線「望遠站」逛市場 → 搭計程車約 12 分鐘（或地鐵轉 5 號線至汝矣渡口站）達現代百貨 → 回延南洞／弘大搭地鐵或計程車約 15 分鐘。",
-          tips: "V2 調整：把冬天容易凍傷的漢江騎車換成旁邊的現代百貨，週末暖呼呼又超好買，完全不浪費時間！"
+          transport: "地鐵 6 號線「望遠站」逛市場 → 搭計程車約 12 分鐘達現代百貨 → 回延南洞／弘大搭地鐵或計程車約 15 分鐘。",
+          tips: "V2 調整：把冬天容易凍傷的漢江騎車換成旁邊的現代百貨，週末暖呼呼又超好買！"
         },
         {
-          day: "Day 4",
-          date: "1/31（日）",
-          title: "COEX 星空圖書館、水族館、明洞",
-          food: "明洞餃子",
-          badgeType: "v2",
-          badgeText: "✨ V2 避開人潮",
+          day: "Day 4", date: "1/31（日）", title: "COEX 星空圖書館、水族館、明洞", food: "明洞餃子",
+          badgeType: "v2", badgeText: "✨ V2 避開人潮",
+          maps: [
+            { label: "星空圖書館", q: "별마당 도서관" },
+            { label: "COEX 水族館", q: "코엑스 아쿠아리움" },
+            { label: "明洞餃子", q: "명동교자 본점" }
+          ],
           route: [
             "上午～下午：三成站 COEX Mall（星空圖書館拍照 → COEX 水族館 → 室內商場吹暖氣逛街）",
             "傍晚：移動至明洞商圈換錢、大採購（Olive Young 旗艦店、伴手禮）",
             "晚餐：明洞餃子（總店或分店，出餐極快）"
           ],
           transport: "從弘大搭地鐵 2 號線直達「三成站」約 45 分鐘（6 號出口連通 COEX）。傍晚再搭 2 號線往「乙支路入口站」約 35 分鐘即達明洞。",
-          tips: "V2 調整：把全室內的 COEX 移到週日，避開聖水洞週末誇張人潮！注意明洞餃子約 20:30–21:00 打烊，建議 19:30 前抵達。"
+          tips: "V2 調整：把全室內的 COEX 移到週日，避開聖水洞週末人潮！明洞餃子約 20:30–21:00 打烊，建議 19:30 前抵達。"
         },
         {
-          day: "Day 5",
-          date: "2/1（一）",
-          title: "南怡島、晨靜樹木園（冬季點燈）",
-          food: "加平辣炒雞排",
-          badgeType: "ok",
-          badgeText: "🚌 建議一日團",
+          day: "Day 5", date: "2/1（一）", title: "南怡島、晨靜樹木園（冬季點燈）", food: "加平辣炒雞排",
+          badgeType: "ok", badgeText: "🚌 建議一日團",
+          maps: [
+            { label: "南怡島", q: "남이섬" },
+            { label: "晨靜樹木園", q: "아침고요수목원" }
+          ],
           route: [
             "上午：弘大集合搭專車前往加平 → 搭渡輪進南怡島（賞冬日水杉林）",
             "午餐：加平特色辣炒雞排",
             "傍晚：晨靜樹木園（冬季限定「五色星光庭園展」17:30 點燈夜景！）",
             "晚上：專車返回弘大／明洞"
           ],
-          transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大上車免轉車吹冷風。週一郊區車潮最少、最順暢！",
-          tips: "1–2 月正好是晨靜樹木園最美的冬季點燈季，跟一日團可一次看滿夜景又不怕回程沒火車票。"
+          transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大上車免轉車吹冷風。週一郊區車潮最少！",
+          tips: "1–2 月正好是晨靜樹木園最美的冬季點燈季，跟一日團可一次看滿夜景又不怕回程沒車。"
         },
         {
-          day: "Day 6",
-          date: "2/2（二）",
-          title: "首爾林、聖水洞（可加碼東大門 DDP）",
-          food: "韓式定食、名店咖啡",
-          badgeType: "v2",
-          badgeText: "✨ V2 平日好逛",
+          day: "Day 6", date: "2/2（二）", title: "首爾林、聖水洞（可加碼東大門 DDP）", food: "韓式定食、名店咖啡",
+          badgeType: "v2", badgeText: "✨ V2 平日好逛",
+          maps: [
+            { label: "首爾林", q: "서울숲" },
+            { label: "聖水站", q: "성수역" },
+            { label: "東大門 DDP", q: "동대문디자인플라자" }
+          ],
           route: [
             "上午 10:30 抵達首爾林（冬日散步＋拍街景）",
             "午餐：首爾林／聖水洞韓式定食",
@@ -755,175 +1097,173 @@
             "傍晚（彈性）：搭 2 號線順逛「東大門 DDP 夜景」或回弘大補貨"
           ],
           transport: "從弘大搭地鐵 2 號線直達「聖水站」或「纛島站」約 35 分鐘；從孔德可在往十里轉水仁盆唐線至「首爾林站」。",
-          tips: "V2 最大亮點！聖水洞移到週二平日，熱門咖啡廳、麵包店與快閃店排隊時間大幅縮短，逛起來爽度翻倍。"
+          tips: "V2 最大亮點！聖水洞移到週二平日，熱門咖啡廳、麵包店與快閃店排隊時間大幅縮短。"
         },
         {
-          day: "Day 7",
-          date: "2/3（三）",
-          title: "仁川中國城、童話村、月尾海洋列車",
-          food: "韓式炸醬麵、孔德煎餅",
-          badgeType: "v2",
-          badgeText: "✨ V2 看海不吹風",
+          day: "Day 7", date: "2/3（三）", title: "仁川中國城、童話村、月尾海洋列車", food: "韓式炸醬麵、孔德煎餅",
+          badgeType: "v2", badgeText: "✨ V2 看海不吹風",
+          maps: [
+            { label: "仁川中國城", q: "인천 차이나타운" },
+            { label: "松月洞童話村", q: "송월동 동화마을" },
+            { label: "孔德市場", q: "공덕시장" }
+          ],
           route: [
             "上午：前往仁川站 → 仁川中國城拍照＋吃正宗韓式炸醬麵",
-            "下午：松月洞童話村散步 → 改搭室內「月尾海洋列車」看海景（或去開港場復古咖啡街避寒）",
+            "下午：松月洞童話村散步 → 改搭室內「月尾海洋列車」看海景（或去開港場咖啡街避寒）",
             "晚上：返回首爾「孔德站」→ 孔德市場煎餅一條街"
           ],
-          transport: "搭地鐵 1 號線至終點「仁川站」（約 1 小時 15 分～1.5 小時）。仁川站旁即可搭月尾海洋列車環島。回程搭 1 號線至新吉轉 5 號線直達「孔德站」。",
-          tips: "V2 調整：冬天月尾島海風刺骨，搭室內單軌海洋列車看海最舒服！晚上回孔德市場記得留些韓元現金。"
+          transport: "搭地鐵 1 號線至終點「仁川站」（約 1 小時 15 分～1.5 小時）。回程搭 1 號線至新吉轉 5 號線直達「孔德站」。",
+          tips: "冬天月尾島海風刺骨，搭室內單軌海洋列車看海最舒服！晚上回孔德市場記得留些韓元現金。"
         },
         {
-          day: "Day 8",
-          date: "2/4（四）",
-          title: "退房、金浦機場（＋樂天 Mall）",
-          food: "簡單早餐／商場美食",
-          badgeType: "v2",
-          badgeText: "✨ V2 順逛補貨",
+          day: "Day 8", date: "2/4（四）", title: "退房、金浦機場（＋樂天 Mall）", food: "簡單早餐／商場美食",
+          badgeType: "v2", badgeText: "✨ V2 順逛補貨",
+          maps: [
+            { label: "金浦機場", q: "김포국제공항" },
+            { label: "金浦樂天 Mall", q: "롯데몰 김포공항점" }
+          ],
           route: [
             "整理行李退房 → 飯店附近吃簡單早餐",
-            "搭機場快線至金浦機場 → 若班機在下午，可先逛機場連通的「樂天百貨金浦機場店（Lotte Mall）」吃飯＋最後採買",
+            "搭機場快線至金浦機場 → 若班機在下午，可先逛連通的「樂天百貨金浦機場店」吃飯＋最後採買",
             "辦理報到、退稅與快樂返程"
           ],
-          transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車直達「金浦機場站」（僅 14–18 分鐘），地下通道直接連通樂天 Mall 與航廈。",
+          transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車直達「金浦機場站」（14–18 分鐘），地下通道連通樂天 Mall 與航廈。",
           tips: "金浦機場動線小、通關快，旁邊又有全室內樂天 Mall，退房後不用煩惱去哪打發時間！"
         }
       ],
       v1: [
         {
-          day: "Day 1",
-          date: "1/28（四）",
-          title: "抵達、麻浦、弘大",
-          food: "月火食堂烤肉",
-          badgeType: "ok",
-          badgeText: "✅ 順遊 OK",
-          route: [
-            "抵達機場 → 飯店寄放行李／Check-in",
-            "下午：弘大入口站換錢所換少量韓元 ＋ 逛弘大商圈",
-            "晚餐：月火食堂烤肉（建議避開 18:30–19:30 尖峰或先取號）"
-          ],
-          transport: "金浦機場搭 AREX 機場快線普通車 14–18 分鐘直達弘大入口／孔德站。麻浦與弘大間搭地鐵 1–2 站或計程車約 10 分鐘。",
-          tips: "第一天排輕鬆逛街＋吃烤肉非常剛好！若要辦 WOWPASS，弘大入口站機台即可直接領卡儲值。"
+          day: "Day 1", date: "1/28（四）", title: "抵達、麻浦、弘大", food: "月火食堂烤肉",
+          badgeType: "ok", badgeText: "✅ 順遊 OK",
+          maps: [{ label: "弘大入口站", q: "홍대입구역" }, { label: "月火食堂", q: "월화식당" }],
+          route: ["抵達機場 → 飯店寄放行李", "下午：弘大換錢＋逛商圈", "晚餐：月火食堂烤肉"],
+          transport: "金浦機場搭 AREX 機場快線普通車 14–18 分鐘直達弘大入口／孔德站。",
+          tips: "第一天排輕鬆逛街＋吃烤肉非常剛好！"
         },
         {
-          day: "Day 2",
-          date: "1/29（五）",
-          title: "景福宮、北村、三清洞、益善洞",
-          food: "人蔘雞湯",
-          badgeType: "tip",
-          badgeText: "👟 步行量大",
-          route: [
-            "上午：景福宮（10:00 守門將交接儀式）",
-            "早午餐：土俗村蔘雞湯（建議 11:00 前到避開排隊）",
-            "下午：北村韓屋村 → 三清洞散步喝咖啡",
-            "傍晚：益善洞韓屋街逛街＋晚餐"
-          ],
-          transport: "搭地鐵 3 號線至「景福宮站」5 號出口。全區可步行串聯（北村到益善洞可搭計程車 5–8 分鐘省腳力），回程從「鐘路三街站」搭 5 號線直達孔德／麻浦。",
-          tips: "⚠️ 北村韓屋村住宅區實施觀光管制（17:00–翌日 10:00 禁入），務必排在白天！冬天記得穿好走的防滑鞋。"
+          day: "Day 2", date: "1/29（五）", title: "景福宮、北村、三清洞、益善洞", food: "人蔘雞湯",
+          badgeType: "tip", badgeText: "👟 步行量大",
+          maps: [{ label: "景福宮", q: "경복궁" }, { label: "北村韓屋村", q: "북촌한옥마을" }, { label: "益善洞", q: "익선동 한옥거리" }],
+          route: ["上午：景福宮 → 土俗村蔘雞湯", "下午：北村韓屋村 → 三清洞", "傍晚：益善洞逛街＋晚餐"],
+          transport: "地鐵 3 號線「景福宮站」5 號出口，回程由「鐘路三街站」搭 5 號線。",
+          tips: "⚠️ 北村住宅區 17:00 後實施觀光管制，務必排在白天！"
         },
         {
-          day: "Day 3",
-          date: "1/30（六）",
-          title: "聖水洞、首爾林",
-          food: "韓式定食、咖啡",
-          badgeType: "tip",
-          badgeText: "👥 週六人潮多",
-          route: [
-            "上午 10:30 前抵達首爾林（冬日散步＋拍街景）",
-            "午餐：首爾林／聖水洞韓式定食",
-            "下午：聖水洞逛旗艦店、選物店（Dior、Tamburins、大林倉庫）＋ 咖啡廳"
-          ],
-          transport: "從弘大搭地鐵 2 號線直達「聖水站」或「纛島站」約 35 分鐘；從孔德可在往十里轉水仁盆唐線至「首爾林站」。",
-          tips: "週六聖水洞熱門快閃店與咖啡廳排隊人潮多，建議早點出門。冬天首爾林偏冷，散步 30–40 分鐘即可轉戰室內店鋪。"
+          day: "Day 3", date: "1/30（六）", title: "聖水洞、首爾林", food: "韓式定食、咖啡",
+          badgeType: "tip", badgeText: "👥 週六人潮多",
+          maps: [{ label: "首爾林", q: "서울숲" }, { label: "聖水站", q: "성수역" }],
+          route: ["上午 10:30 前抵達首爾林", "午餐：韓式定食", "下午：聖水洞逛街＋名店咖啡"],
+          transport: "從弘大搭地鐵 2 號線直達「聖水站」約 35 分鐘。",
+          tips: "週六聖水洞熱門快閃店與咖啡廳排隊人潮多，建議早點出門。"
         },
         {
-          day: "Day 4",
-          date: "1/31（日）",
-          title: "望遠市場、漢江騎車、延南洞、弘大",
-          food: "市場小吃、豬腳",
-          badgeType: "warn",
-          badgeText: "❄️ 建議調整騎車",
-          route: [
-            "中午：望遠市場掃街（炸雞丁、糖餅、可樂餅）",
-            "下午：望遠漢江公園（視天氣決定是否騎車，太冷改室內超商吃泡麵看江景）",
-            "傍晚：延南洞小店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
-          ],
-          transport: "搭地鐵 6 號線至「望遠站」2 號出口走 8 分鐘到市場。市場走到漢江公園約 15 分鐘（或搭麻浦 09 公車）。回延南洞／弘大搭計程車約 10 分鐘。",
-          tips: "⚠️ 1 月底漢江邊風極大（常低於 0°C），騎車容易凍傷！若太冷建議改去「汝矣島現代百貨」避寒逛街，再回延南洞吃豬腳。"
+          day: "Day 4", date: "1/31（日）", title: "望遠市場、漢江騎車、延南洞、弘大", food: "市場小吃、豬腳",
+          badgeType: "warn", badgeText: "❄️ 建議調整騎車",
+          maps: [{ label: "望遠市場", q: "망원시장" }, { label: "望遠漢江公園", q: "망원한강공원" }, { label: "延南洞", q: "연남동" }],
+          route: ["中午：望遠市場掃街", "下午：望遠漢江公園（太冷可改超商室內看景）", "傍晚：延南洞 → 弘大吃豬腳"],
+          transport: "地鐵 6 號線「望遠站」2 號出口走 8 分鐘到市場。",
+          tips: "⚠️ 1 月底漢江邊風極大（常低於 0°C），騎車容易凍傷，可視天氣改室內行程。"
         },
         {
-          day: "Day 5",
-          date: "2/1（一）",
-          title: "南怡島、晨靜樹木園",
-          food: "加平辣炒雞排",
-          badgeType: "warn",
-          badgeText: "🚌 強烈建議跟團",
-          route: [
-            "上午：出發前往加平 → 搭渡輪進南怡島（賞冬日水杉林）",
-            "午餐：加平特色辣炒雞排",
-            "傍晚：晨靜樹木園（冬季限定「五色星光庭園展」點燈夜景！）",
-            "晚上：專車返回弘大／明洞"
-          ],
-          transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大早上上車最省力。【自行前往】須搭 ITX 青春列車到加平站再轉循環巴士／計程車，冬天等車較辛苦。",
-          tips: "1–2 月正好是晨靜樹木園最美的冬季點燈季（約 17:30 亮燈），跟一日團可一次看滿又不怕回程沒車。"
+          day: "Day 5", date: "2/1（一）", title: "南怡島、晨靜樹木園", food: "加平辣炒雞排",
+          badgeType: "warn", badgeText: "🚌 強烈建議跟團",
+          maps: [{ label: "南怡島", q: "남이섬" }, { label: "晨靜樹木園", q: "아침고요수목원" }],
+          route: ["上午：加平渡輪進南怡島", "午餐：加平辣炒雞排", "傍晚：晨靜樹木園冬季點燈夜景"],
+          transport: "強烈建議訂 KKday / Klook 一日遊，弘大早上上車最省力。",
+          tips: "1–2 月正值冬季星光庭園點燈季（約 17:30 亮燈）。"
         },
         {
-          day: "Day 6",
-          date: "2/2（二）",
-          title: "星空圖書館、水族館、明洞",
-          food: "明洞餃子",
-          badgeType: "ok",
-          badgeText: "🏢 室內避寒日",
-          route: [
-            "上午～下午：三成站 COEX Mall（星空圖書館拍照 → COEX 水族館 → 室內商場逛街）",
-            "傍晚：移動至明洞商圈換錢、採購（Olive Young 旗艦店、伴手禮）",
-            "晚餐：明洞餃子（總店或分店，出餐極快）"
-          ],
-          transport: "從弘大搭地鐵 2 號線直達「三成站」約 45 分鐘（6 號出口連通 COEX）。傍晚再搭 2 號線往「乙支路入口站」約 35 分鐘即達明洞。",
-          tips: "前段全室內非常適合冬天！注意明洞餃子通常 20:30–21:00 打烊，建議 19:30 前抵達（店內先結帳，可刷卡）。"
+          day: "Day 6", date: "2/2（二）", title: "星空圖書館、水族館、明洞", food: "明洞餃子",
+          badgeType: "ok", badgeText: "🏢 室內避寒日",
+          maps: [{ label: "星空圖書館", q: "별마당 도서관" }, { label: "明洞餃子", q: "명동교자 본점" }],
+          route: ["上午～下午：三成站 COEX 星空圖書館＋水族館", "傍晚：明洞採購＋吃明洞餃子"],
+          transport: "地鐵 2 號線直達「三成站」，下午搭 2 號線往「乙支路入口站」。",
+          tips: "明洞餃子約 20:30–21:00 打烊，建議 19:30 前抵達。"
         },
         {
-          day: "Day 7",
-          date: "2/3（三）",
-          title: "仁川中國城、童話村、月尾島",
-          food: "炸醬麵、孔德煎餅",
-          badgeType: "tip",
-          badgeText: "🚆 車程較長",
-          route: [
-            "上午：前往仁川站 → 仁川中國城拍照＋吃韓式炸醬麵",
-            "下午：松月洞童話村散步 → 月尾島看海（海風大可躲室內咖啡廳）",
-            "晚上：返回首爾「孔德站」→ 孔德市場煎餅一條街"
-          ],
-          transport: "搭地鐵 1 號線至終點「仁川站」（從弘大／孔德轉乘約 1 小時 15 分～1.5 小時）。仁川站到月尾島搭公車 45 號或月尾海洋列車。回程搭 1 號線至新吉轉 5 號線直達「孔德站」。",
-          tips: "月尾島靠海，冬天海風刺骨務必戴毛帽手套！孔德市場煎餅街晚上超熱鬧，記得留點韓元現金。"
+          day: "Day 7", date: "2/3（三）", title: "仁川中國城、童話村、月尾島", food: "炸醬麵、孔德煎餅",
+          badgeType: "tip", badgeText: "🚆 車程較長",
+          maps: [{ label: "仁川中國城", q: "인천 차이나타운" }, { label: "月尾島", q: "월미도" }, { label: "孔德市場", q: "공덕시장" }],
+          route: ["上午：仁川中國城吃炸醬麵", "下午：童話村 → 月尾島", "晚上：回孔德市場吃煎餅"],
+          transport: "搭地鐵 1 號線至終點「仁川站」（約 1.5 小時）。",
+          tips: "月尾島海風刺骨，務必戴毛帽手套！"
         },
         {
-          day: "Day 8",
-          date: "2/4（四）",
-          title: "退房、金浦機場",
-          food: "簡單早餐",
-          badgeType: "ok",
-          badgeText: "✈️ 輕鬆返程",
-          route: [
-            "整理行李退房 → 飯店附近吃簡單早餐（吐司／飯捲／咖啡）",
-            "前往金浦機場辦理報到、退稅與最後補貨"
-          ],
-          transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車直達「金浦機場站」（僅 14–18 分鐘）。若行李太重，搭計程車約 25–35 分鐘（車資約 ₩20,000–₩28,000）。",
-          tips: "金浦機場動線小、通關快，但仍建議起飛前 2–2.5 小時抵達；若有紙本退稅單記得先辦完再進安檢。"
+          day: "Day 8", date: "2/4（四）", title: "退房、金浦機場", food: "簡單早餐",
+          badgeType: "ok", badgeText: "✈️ 輕鬆返程",
+          maps: [{ label: "金浦機場", q: "김포국제공항" }],
+          route: ["退房吃簡單早餐", "搭機場快線至金浦機場報到返程"],
+          transport: "AREX 機場快線普通車 14–18 分鐘直達金浦機場。",
+          tips: "建議起飛前 2–2.5 小時抵達辦理退稅與報到。"
         }
       ]
     };
 
-    const checklistData = [
-      "旅伴投票決定要走 V2 冬季優化版 還是 V1 原始行程",
-      "下載並登入 Naver Map（設定繁體中文）、Uber App",
-      "預訂 Day 5（2/1）南怡島＋晨靜樹木園一日遊",
-      "準備海外回饋 > 1.5% 的實體信用卡（VISA / Mastercard）",
-      "準備少量台幣現鈔（到弘大／明洞換約 ₩100,000–₩150,000）",
-      "準備網卡／eSIM、行動電源與韓國轉接頭（雙圓孔 220V）",
-      "冬季保暖與保濕：洋蔥式穿搭、羽絨外套、毛帽手套、護唇膏、護手霜",
-      "護照正本隨身帶（單筆滿 ₩15,000 現場即時退稅必備）"
+    const koreanPhrases = [
+      { zh: "請不要辣（不吃辣必用）", ko: "안 맵게 해주세요.", rom: "An maep-ge hae-ju-se-yo" },
+      { zh: "請幫我退稅（Tax Free）", ko: "택스 프리 해주세요.", rom: "Tax free hae-ju-se-yo" },
+      { zh: "我要結帳", ko: "계산해 주세요.", rom: "Gye-san-hae ju-se-yo" },
+      { zh: "請問可以刷卡嗎？", ko: "카드 되나요?", rom: "Ka-deu doe-na-yo?" },
+      { zh: "這個請給我兩份", ko: "이거 2인분 주세요.", rom: "I-geo i-in-bun ju-se-yo" },
+      { zh: "請問廁所在哪裡？", ko: "화장실 어디예요?", rom: "Hwa-jang-sil eo-di-ye-yo?" },
+      { zh: "請給我水 / 冰水", ko: "물 좀 주세요.", rom: "Mul jom ju-se-yo" }
     ];
 
+    const checklistData = [
+      "旅伴投票決定要走 V2 冬季優化版 還是 V1 原始行程",
+      "出發前 3 天內線上填寫「韓國電子入境卡（e-Arrival Card）」",
+      "投保旅遊平安險＋旅遊不便險（防冬季大雪班機延誤）",
+      "下載並登入 5 大 App：Naver Map、Papago、Uber、CatchTable、WOWPASS",
+      "預訂 Day 5（2/1）南怡島＋晨靜樹木園一日遊",
+      "在「✈️ 航班＆住宿」填入飯店韓文地址並分享給旅伴",
+      "準備海外回饋 > 1.5% 的實體信用卡（VISA / Mastercard）",
+      "準備少量台幣現鈔（到弘大／明洞換約 ₩100,000–₩150,000）",
+      "行動電源（隨身手提＋裝夾鏈袋，不可託運、不可放頭頂行李架）",
+      "網卡／eSIM ＋ 韓國雙圓孔 220V 轉接頭",
+      "冬季洋蔥式穿搭、毛帽手套、護唇膏、護手霜、防滑好走的鞋",
+      "環保摺疊購物袋、腸胃藥／感冒藥、護照正本（隨身退稅必備）"
+    ];
+
+    // ==================== NAVIGATION ====================
+    let currentView = "home";
+    const topbar = document.getElementById("topbar");
+    const topbarTitle = document.getElementById("topbar-title");
+    const fabHome = document.getElementById("fab-home");
+
+    function navigate(viewId, title, scrollToId) {
+      currentView = viewId;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewId).classList.add("active");
+
+      if (viewId === "home") {
+        topbar.classList.remove("show");
+        fabHome.textContent = "⬆️ 回頂部";
+      } else {
+        topbar.classList.add("show");
+        topbarTitle.textContent = title || "";
+        fabHome.textContent = "🏠 回首頁";
+      }
+
+      if (scrollToId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollToId);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goHome() { navigate("home"); }
+    function handleFab() {
+      if (currentView === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        goHome();
+      }
+    }
+
+    // ==================== ITINERARY ====================
     const daysList = document.getElementById("days-list");
     const versionNote = document.getElementById("version-note");
     const verBtns = document.querySelectorAll(".ver-btn");
@@ -937,6 +1277,10 @@
         const el = document.createElement("details");
         el.className = "card day-card";
         if (i === 0) el.open = true;
+        const mapHtml = (item.maps || []).map(m =>
+          `<a class="map-pill" href="https://map.naver.com/p/search/${encodeURIComponent(m.q)}" target="_blank" rel="noopener">📍 ${m.label}</a>`
+        ).join("");
+
         el.innerHTML = `
           <summary>
             <div style="min-width:0;">
@@ -955,30 +1299,19 @@
           <div class="day-body">
             <div>
               <p class="section-label">📍 建議順遊動線</p>
-              <ul class="route-list">
-                ${item.route.map(r => `<li>${r}</li>`).join("")}
-              </ul>
+              <ul class="route-list">${item.route.map(r => `<li>${r}</li>`).join("")}</ul>
             </div>
-            <div class="info-box">
-              <p class="section-label">🚇 交通怎麼搭</p>
-              <p>${item.transport}</p>
-            </div>
-            <div class="tip-box">
-              <p class="section-label">💡 重點提醒</p>
-              <p>${item.tips}</p>
-            </div>
+            ${mapHtml ? `<div><p class="section-label">🗺️ 一鍵開啟 Naver Map</p><div class="map-links">${mapHtml}</div></div>` : ""}
+            <div class="info-box"><p class="section-label">🚇 交通怎麼搭</p><p>${item.transport}</p></div>
+            <div class="tip-box"><p class="section-label">💡 重點提醒</p><p>${item.tips}</p></div>
           </div>
         `;
         daysList.appendChild(el);
       });
     }
-
     renderDays("v2");
 
-    verBtns.forEach(btn => {
-      btn.addEventListener("click", () => renderDays(btn.dataset.version));
-    });
-
+    verBtns.forEach(btn => btn.addEventListener("click", () => renderDays(btn.dataset.version)));
     document.getElementById("expand-all").addEventListener("click", () => {
       document.querySelectorAll("details.day-card").forEach(d => d.open = true);
     });
@@ -986,34 +1319,149 @@
       document.querySelectorAll("details.day-card").forEach(d => d.open = false);
     });
 
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".panel");
-    tabBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === target));
-        panels.forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+    // ==================== KOREAN PHRASES ====================
+    const phraseList = document.getElementById("phrase-list");
+    koreanPhrases.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "phrase-card";
+      btn.innerHTML = `
+        <div>
+          <div class="phrase-zh">${p.zh}</div>
+          <div class="phrase-ko">${p.ko}</div>
+          <div class="phrase-rom">${p.rom}</div>
+        </div>
+        <span style="font-size:18px;">🔍</span>
+      `;
+      btn.addEventListener("click", () => openBigModal(p.zh, p.ko, p.rom));
+      phraseList.appendChild(btn);
     });
 
-    const STORAGE_KEY = "seoul_trip_2027_checklist_v3";
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
+    // ==================== MODAL ====================
+    function openBigModal(sub, ko, extra) {
+      document.getElementById("modal-sub").textContent = sub;
+      document.getElementById("modal-ko").textContent = ko;
+      document.getElementById("modal-extra").textContent = extra || "";
+      document.getElementById("big-modal").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("big-modal").classList.remove("open");
+    }
+
+    function openDriverModal() {
+      const ko = document.getElementById("hotel-ko").value.trim();
+      const name = document.getElementById("hotel-name").value.trim();
+      const addr = document.getElementById("hotel-addr").value.trim();
+      const phone = document.getElementById("hotel-phone").value.trim();
+      if (!ko && !name && !addr) {
+        navigate("flight", "✈️ 航班＆住宿");
+        showToast("請先在這裡輸入飯店資訊喔！");
+        return;
+      }
+      const mainText = ko || [name, addr].filter(Boolean).join("\n");
+      const extraText = [name && ko ? name : "", phone ? "TEL: " + phone : ""].filter(Boolean).join(" ｜ ");
+      openBigModal("기사님, 여기로 가주세요!（司機先生，請載我到這裡）", mainText, extraText);
+    }
+
+    // ==================== FLIGHT & HOTEL (STORAGE + TRANSLATE + SHARE) ====================
+    const TRIP_KEY = "seoul_trip_2027_info_v1";
+    const fieldIds = ["hotel-name", "hotel-addr", "hotel-ko", "hotel-phone", "flight-out", "flight-back", "trip-memo"];
+
+    function getTripObj() {
+      const obj = {};
+      fieldIds.forEach(id => obj[id] = document.getElementById(id).value.trim());
+      return obj;
+    }
+    function setTripObj(obj) {
+      fieldIds.forEach(id => {
+        if (obj && typeof obj[id] === "string") document.getElementById(id).value = obj[id];
+      });
+    }
+    function saveTripInfo(silent) {
+      try { localStorage.setItem(TRIP_KEY, JSON.stringify(getTripObj())); } catch (_) {}
+      if (!silent) showToast("✅ 已儲存到手機！");
+    }
+
+    // Load from URL hash (#trip=...) or localStorage
+    (function loadTripInfo() {
+      let loaded = false;
+      if (location.hash.startsWith("#trip=")) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(atob(location.hash.slice(6))));
+          setTripObj(decoded);
+          saveTripInfo(true);
+          loaded = true;
+          showToast("✅ 已自動匯入旅伴分享的飯店與航班資訊！");
+        } catch (_) {}
+      }
+      if (!loaded) {
+        try {
+          const raw = localStorage.getItem(TRIP_KEY);
+          if (raw) setTripObj(JSON.parse(raw));
+        } catch (_) {}
+      }
+    })();
+
+    function translateToKorean() {
+      const text = [document.getElementById("hotel-name").value.trim(), document.getElementById("hotel-addr").value.trim()].filter(Boolean).join(" ");
+      if (!text) { showToast("請先輸入飯店名稱或地址！"); return; }
+      window.open("https://papago.naver.com/?sk=auto&tk=ko&st=" + encodeURIComponent(text), "_blank", "noopener");
+    }
+
+    function searchHotelOnNaver() {
+      const text = document.getElementById("hotel-name").value.trim() || document.getElementById("hotel-addr").value.trim();
+      if (!text) { showToast("請先輸入飯店名稱或地址！"); return; }
+      window.open("https://map.naver.com/p/search/" + encodeURIComponent(text), "_blank", "noopener");
+    }
+
+    function copyShareUrl() {
+      saveTripInfo(true);
+      const encoded = btoa(encodeURIComponent(JSON.stringify(getTripObj())));
+      const url = location.origin + location.pathname + "#trip=" + encoded;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("🔗 已複製分享網址，貼到 LINE 即可同步！"));
+      } else {
+        prompt("請複製以下網址分享給旅伴：", url);
+      }
+    }
+
+    // ==================== CHECKLIST ====================
+    const CHECK_KEY = "seoul_trip_2027_checklist_v4";
+    let savedCheck = {};
+    try { savedCheck = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}"); } catch (_) {}
 
     const checkContainer = document.getElementById("checklist-items");
+    const homeProgress = document.getElementById("home-progress");
+
+    function updateProgress() {
+      const done = checklistData.filter((_, i) => savedCheck[i]).length;
+      homeProgress.textContent = `${done} / ${checklistData.length}`;
+    }
+
     checklistData.forEach((text, idx) => {
       const label = document.createElement("label");
-      label.className = "check-item" + (saved[idx] ? " done" : "");
-      label.innerHTML = `<input type="checkbox" ${saved[idx] ? "checked" : ""} /><span>${text}</span>`;
+      label.className = "check-item" + (savedCheck[idx] ? " done" : "");
+      label.innerHTML = `<input type="checkbox" ${savedCheck[idx] ? "checked" : ""} /><span>${text}</span>`;
       const input = label.querySelector("input");
       input.addEventListener("change", () => {
-        saved[idx] = input.checked;
+        savedCheck[idx] = input.checked;
         label.classList.toggle("done", input.checked);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(savedCheck)); } catch (_) {}
+        updateProgress();
       });
       checkContainer.appendChild(label);
     });
+    updateProgress();
+
+    // ==================== TOAST ====================
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
   </script>
 </body>
 </html>
