@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
-  <title>首爾 8 日冬遊（1/28–2/4）行程表</title>
+  <title>首爾 8 日冬遊（1/28–2/4）行程表・V1 / V2 比較版</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -22,6 +22,8 @@
       --warn-text: #b45309;
       --tip-bg: rgba(99, 102, 241, 0.12);
       --tip-text: #4338ca;
+      --v2-bg: rgba(14, 165, 233, 0.14);
+      --v2-text: #0369a1;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
@@ -42,6 +44,8 @@
         --warn-text: #fbbf24;
         --tip-bg: rgba(129, 140, 248, 0.18);
         --tip-text: #a5b4fc;
+        --v2-bg: rgba(56, 189, 248, 0.18);
+        --v2-text: #38bdf8;
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
       }
     }
@@ -140,6 +144,45 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
+    /* Version Switcher */
+    .version-card {
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .version-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .ver-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .ver-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+    .version-note {
+      margin: 10px 2px 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .version-note strong { color: var(--text); }
+
     /* Toolbar */
     .toolbar {
       display: flex;
@@ -208,6 +251,7 @@
     .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
     .badge-tip { background: var(--tip-bg); color: var(--tip-text); }
+    .badge-v2 { background: var(--v2-bg); color: var(--v2-text); }
 
     .day-title {
       font-size: 15px;
@@ -348,10 +392,10 @@
           <p class="eyebrow">SEOUL WINTER TRIP ・ 8天7夜</p>
           <h1>首爾行程總覽（1/28 – 2/4）</h1>
         </div>
-        <span class="season-pill">❄️ 冬季版</span>
+        <span class="season-pill">❄️ V1 / V2 比較</span>
       </div>
       <p class="hero-desc">
-        點擊每日卡片即可展開或收合順遊動線、交通搭法與冬季注意事項，方便旅伴用手機隨時確認。
+        可一鍵切換「V2 冬季優化版」與「V1 原始行程」，點擊每日卡片展開順遊動線、交通搭法與提醒，方便旅伴一起討論決定！
       </p>
     </header>
 
@@ -364,6 +408,15 @@
 
     <!-- TAB 1: ITINERARY -->
     <section id="panel-itinerary" class="panel active">
+      <!-- Version Switcher -->
+      <div class="card version-card">
+        <div class="version-switch" role="tablist" aria-label="行程版本切換">
+          <button type="button" class="ver-btn active" data-version="v2">✨ V2 冬季優化版（推薦）</button>
+          <button type="button" class="ver-btn" data-version="v1">📋 V1 原始行程</button>
+        </div>
+        <p id="version-note" class="version-note"></p>
+      </div>
+
       <div class="toolbar">
         <span>點擊日期展開詳情</span>
         <div class="toolbar-actions">
@@ -464,131 +517,264 @@
   </div>
 
   <script>
-    const itinerary = [
-      {
-        day: "Day 1",
-        date: "1/28（四）",
-        title: "抵達、麻浦、弘大",
-        food: "月火食堂烤肉",
-        badgeType: "ok",
-        badgeText: "✅ 順遊 OK",
-        route: [
-          "抵達機場 → 飯店寄放行李／Check-in",
-          "下午：弘大入口站換錢所換少量韓元 ＋ 逛弘大商圈",
-          "晚餐：月火食堂烤肉（建議避開 18:30–19:30 尖峰或先取號）"
-        ],
-        transport: "金浦機場搭 AREX 機場快線普通車 14–18 分鐘直達弘大入口／孔德站。麻浦與弘大間搭地鐵 1–2 站或計程車約 10 分鐘。",
-        tips: "第一天排輕鬆逛街＋吃烤肉非常剛好！若要辦 WOWPASS，弘大入口站機台即可直接領卡儲值。"
-      },
-      {
-        day: "Day 2",
-        date: "1/29（五）",
-        title: "景福宮、北村、三清洞、益善洞",
-        food: "人蔘雞湯",
-        badgeType: "tip",
-        badgeText: "👟 步行量大",
-        route: [
-          "上午：景福宮（10:00 守門將交接儀式）",
-          "早午餐：土俗村蔘雞湯（建議 11:00 前到避開排隊）",
-          "下午：北村韓屋村 → 三清洞散步喝咖啡",
-          "傍晚：益善洞韓屋街逛街＋晚餐"
-        ],
-        transport: "搭地鐵 3 號線至「景福宮站」5 號出口。全區可步行串聯（北村到益善洞可搭計程車 5–8 分鐘省腳力），回程從「鐘路三街站」搭 5 號線直達孔德／麻浦。",
-        tips: "⚠️ 北村韓屋村住宅區實施觀光管制（17:00–翌日 10:00 禁入），務必排在白天！冬天記得穿好走的防滑鞋。"
-      },
-      {
-        day: "Day 3",
-        date: "1/30（六）",
-        title: "聖水洞、首爾林",
-        food: "韓式定食、咖啡",
-        badgeType: "tip",
-        badgeText: "👥 週六人潮多",
-        route: [
-          "上午 10:30 前抵達首爾林（冬日散步＋拍街景）",
-          "午餐：首爾林／聖水洞韓式定食",
-          "下午：聖水洞逛旗艦店、選物店（Dior、Tamburins、大林倉庫）＋ 咖啡廳"
-        ],
-        transport: "從弘大搭地鐵 2 號線直達「聖水站」或「纛島站」約 35 分鐘；從孔德可在往十里轉水仁盆唐線至「首爾林站」。",
-        tips: "週六聖水洞熱門快閃店與咖啡廳排隊人潮多，建議早點出門。冬天首爾林偏冷，散步 30–40 分鐘即可轉戰室內店鋪。"
-      },
-      {
-        day: "Day 4",
-        date: "1/31（日）",
-        title: "望遠市場、漢江騎車、延南洞、弘大",
-        food: "市場小吃、豬腳",
-        badgeType: "warn",
-        badgeText: "❄️ 建議調整騎車",
-        route: [
-          "中午：望遠市場掃街（炸雞丁、糖餅、可樂餅）",
-          "下午：望遠漢江公園（視天氣決定是否騎車，太冷改室內超商吃泡麵看江景）",
-          "傍晚：延南洞小店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
-        ],
-        transport: "搭地鐵 6 號線至「望遠站」2 號出口走 8 分鐘到市場。市場走到漢江公園約 15 分鐘（或搭麻浦 09 公車）。回延南洞／弘大搭計程車約 10 分鐘。",
-        tips: "⚠️ 1 月底漢江邊風極大（常低於 0°C），騎車容易凍傷！若太冷建議改去「汝矣島現代百貨 The Hyundai Seoul」避寒逛街，再回延南洞吃豬腳。"
-      },
-      {
-        day: "Day 5",
-        date: "2/1（一）",
-        title: "南怡島、晨靜樹木園",
-        food: "加平辣炒雞排",
-        badgeType: "warn",
-        badgeText: "🚌 強烈建議跟團",
-        route: [
-          "上午：出發前往加平 → 搭渡輪進南怡島（賞冬日水杉林）",
-          "午餐：加平特色辣炒雞排",
-          "傍晚：晨靜樹木園（冬季限定「五色星光庭園展」點燈夜景！）",
-          "晚上：專車返回弘大／明洞"
-        ],
-        transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大早上上車最省力。【自行前往】須搭 ITX 青春列車到加平站再轉循環巴士／計程車，冬天等車較辛苦。",
-        tips: "1–2 月正好是晨靜樹木園最美的冬季點燈季（約 17:30 亮燈），跟一日團可一次看滿又不怕回程沒車。"
-      },
-      {
-        day: "Day 6",
-        date: "2/2（二）",
-        title: "星空圖書館、水族館、明洞",
-        food: "明洞餃子",
-        badgeType: "ok",
-        badgeText: "🏢 室內避寒日",
-        route: [
-          "上午～下午：三成站 COEX Mall（星空圖書館拍照 → COEX 水族館 → 室內商場逛街）",
-          "傍晚：移動至明洞商圈換錢、採購（Olive Young 旗艦店、伴手禮）",
-          "晚餐：明洞餃子（總店或分店，出餐極快）"
-        ],
-        transport: "從弘大搭地鐵 2 號線直達「三成站」約 45 分鐘（6 號出口連通 COEX）。傍晚再搭 2 號線往「乙支路入口站」約 35 分鐘即達明洞。",
-        tips: "前段全室內非常適合冬天！注意明洞餃子通常 20:30–21:00 打烊，建議 19:30 前抵達（店內先結帳，可刷卡）。"
-      },
-      {
-        day: "Day 7",
-        date: "2/3（三）",
-        title: "仁川中國城、童話村、月尾島",
-        food: "炸醬麵、孔德煎餅",
-        badgeType: "tip",
-        badgeText: "🚆 車程較長",
-        route: [
-          "上午：前往仁川站 → 仁川中國城拍照＋吃韓式炸醬麵",
-          "下午：松月洞童話村散步 → 月尾島看海（海風大可躲室內咖啡廳）",
-          "晚上：返回首爾「孔德站」→ 孔德市場煎餅一條街"
-        ],
-        transport: "搭地鐵 1 號線至終點「仁川站」（從弘大／孔德轉乘約 1 小時 15 分～1.5 小時）。仁川站到月尾島搭公車 45 號或月尾海洋列車。回程搭 1 號線至新吉轉 5 號線直達「孔德站」。",
-        tips: "月尾島靠海，冬天海風刺骨務必戴毛帽手套！孔德市場煎餅街晚上超熱鬧，記得留點韓元現金。"
-      },
-      {
-        day: "Day 8",
-        date: "2/4（四）",
-        title: "退房、金浦機場",
-        food: "簡單早餐",
-        badgeType: "ok",
-        badgeText: "✈️ 輕鬆返程",
-        route: [
-          "整理行李退房 → 飯店附近吃簡單早餐（吐司／飯捲／咖啡）",
-          "前往金浦機場辦理報到、退稅與最後補貨"
-        ],
-        transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車直達「金浦機場站」（僅 14–18 分鐘）。若行李太重，搭計程車約 25–35 分鐘（車資約 ₩20,000–₩28,000）。",
-        tips: "金浦機場動線小、通關快，但仍建議起飛前 2–2.5 小時抵達；若有紙本退稅單記得先辦完再進安檢。"
-      }
-    ];
+    const versionNotes = {
+      v2: "<strong>V2 冬季優化重點：</strong>① 聖水洞移到週二平日避開大排隊 ② 漢江騎車改汝矣島現代百貨避寒 ③ 月尾島改搭室內海洋列車 ④ 返程加碼金浦機場樂天 Mall。",
+      v1: "<strong>V1 原始行程：</strong>完整保留你原本的 8 天順序與美食，並附上冬季低溫與週末人潮的實戰提醒，方便跟 V2 對照。"
+    };
+
+    const itineraries = {
+      v2: [
+        {
+          day: "Day 1",
+          date: "1/28（四）",
+          title: "抵達、麻浦、弘大",
+          food: "月火食堂烤肉",
+          badgeType: "ok",
+          badgeText: "✅ 順遊 OK",
+          route: [
+            "抵達機場 → 飯店寄放行李／Check-in",
+            "下午：弘大入口站換錢所換少量韓元 ＋ 逛弘大商圈",
+            "晚餐：月火食堂烤肉（建議避開 18:30–19:30 尖峰或先取號）"
+          ],
+          transport: "金浦機場搭 AREX 機場快線普通車 14–18 分鐘直達弘大入口／孔德站。麻浦與弘大間搭地鐵 1–2 站或計程車約 10 分鐘。",
+          tips: "第一天排輕鬆逛街＋吃烤肉非常剛好！若要辦 WOWPASS，弘大入口站機台即可直接領卡儲值。"
+        },
+        {
+          day: "Day 2",
+          date: "1/29（五）",
+          title: "景福宮、北村、三清洞、益善洞",
+          food: "土俗村人蔘雞湯",
+          badgeType: "tip",
+          badgeText: "👟 步行量大",
+          route: [
+            "上午：景福宮（10:00 守門將交接儀式）",
+            "早午餐：土俗村蔘雞湯（建議 11:00 前到避開排隊）",
+            "下午：北村韓屋村（白天去避開 17:00 管制）→ 三清洞散步喝咖啡",
+            "傍晚：益善洞韓屋街逛街＋晚餐"
+          ],
+          transport: "搭地鐵 3 號線至「景福宮站」5 號出口。全區可步行串聯（北村到益善洞可搭計程車 5–8 分鐘省腳力），回程從「鐘路三街站」搭 5 號線直達孔德／麻浦。",
+          tips: "⚠️ 北村韓屋村住宅區實施觀光管制（17:00–翌日 10:00 禁入），務必排在白天！冬天記得穿好走的防滑鞋。"
+        },
+        {
+          day: "Day 3",
+          date: "1/30（六）",
+          title: "望遠市場、汝矣島現代百貨、延南洞、弘大",
+          food: "市場小吃、弘大豬腳",
+          badgeType: "v2",
+          badgeText: "✨ V2 室內避寒",
+          route: [
+            "中午：望遠市場掃街（週六小吃最齊全：炸雞丁、糖餅、可樂餅）",
+            "下午：汝矣島現代百貨（The Hyundai Seoul）吹暖氣逛韓國最潮室內森林百貨（若出大太陽無風也可彈性改去漢江邊吃泡麵）",
+            "傍晚：延南洞小店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
+          ],
+          transport: "地鐵 6 號線「望遠站」逛市場 → 搭計程車約 12 分鐘（或地鐵轉 5 號線至汝矣渡口站）達現代百貨 → 回延南洞／弘大搭地鐵或計程車約 15 分鐘。",
+          tips: "V2 調整：把冬天容易凍傷的漢江騎車換成旁邊的現代百貨，週末暖呼呼又超好買，完全不浪費時間！"
+        },
+        {
+          day: "Day 4",
+          date: "1/31（日）",
+          title: "COEX 星空圖書館、水族館、明洞",
+          food: "明洞餃子",
+          badgeType: "v2",
+          badgeText: "✨ V2 避開人潮",
+          route: [
+            "上午～下午：三成站 COEX Mall（星空圖書館拍照 → COEX 水族館 → 室內商場吹暖氣逛街）",
+            "傍晚：移動至明洞商圈換錢、大採購（Olive Young 旗艦店、伴手禮）",
+            "晚餐：明洞餃子（總店或分店，出餐極快）"
+          ],
+          transport: "從弘大搭地鐵 2 號線直達「三成站」約 45 分鐘（6 號出口連通 COEX）。傍晚再搭 2 號線往「乙支路入口站」約 35 分鐘即達明洞。",
+          tips: "V2 調整：把全室內的 COEX 移到週日，避開聖水洞週末誇張人潮！注意明洞餃子約 20:30–21:00 打烊，建議 19:30 前抵達。"
+        },
+        {
+          day: "Day 5",
+          date: "2/1（一）",
+          title: "南怡島、晨靜樹木園（冬季點燈）",
+          food: "加平辣炒雞排",
+          badgeType: "ok",
+          badgeText: "🚌 建議一日團",
+          route: [
+            "上午：弘大集合搭專車前往加平 → 搭渡輪進南怡島（賞冬日水杉林）",
+            "午餐：加平特色辣炒雞排",
+            "傍晚：晨靜樹木園（冬季限定「五色星光庭園展」17:30 點燈夜景！）",
+            "晚上：專車返回弘大／明洞"
+          ],
+          transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大上車免轉車吹冷風。週一郊區車潮最少、最順暢！",
+          tips: "1–2 月正好是晨靜樹木園最美的冬季點燈季，跟一日團可一次看滿夜景又不怕回程沒火車票。"
+        },
+        {
+          day: "Day 6",
+          date: "2/2（二）",
+          title: "首爾林、聖水洞（可加碼東大門 DDP）",
+          food: "韓式定食、名店咖啡",
+          badgeType: "v2",
+          badgeText: "✨ V2 平日好逛",
+          route: [
+            "上午 10:30 抵達首爾林（冬日散步＋拍街景）",
+            "午餐：首爾林／聖水洞韓式定食",
+            "下午：聖水洞逛旗艦店、選物店（Dior、Tamburins、大林倉庫）＋ 排隊名店咖啡",
+            "傍晚（彈性）：搭 2 號線順逛「東大門 DDP 夜景」或回弘大補貨"
+          ],
+          transport: "從弘大搭地鐵 2 號線直達「聖水站」或「纛島站」約 35 分鐘；從孔德可在往十里轉水仁盆唐線至「首爾林站」。",
+          tips: "V2 最大亮點！聖水洞移到週二平日，熱門咖啡廳、麵包店與快閃店排隊時間大幅縮短，逛起來爽度翻倍。"
+        },
+        {
+          day: "Day 7",
+          date: "2/3（三）",
+          title: "仁川中國城、童話村、月尾海洋列車",
+          food: "韓式炸醬麵、孔德煎餅",
+          badgeType: "v2",
+          badgeText: "✨ V2 看海不吹風",
+          route: [
+            "上午：前往仁川站 → 仁川中國城拍照＋吃正宗韓式炸醬麵",
+            "下午：松月洞童話村散步 → 改搭室內「月尾海洋列車」看海景（或去開港場復古咖啡街避寒）",
+            "晚上：返回首爾「孔德站」→ 孔德市場煎餅一條街"
+          ],
+          transport: "搭地鐵 1 號線至終點「仁川站」（約 1 小時 15 分～1.5 小時）。仁川站旁即可搭月尾海洋列車環島。回程搭 1 號線至新吉轉 5 號線直達「孔德站」。",
+          tips: "V2 調整：冬天月尾島海風刺骨，搭室內單軌海洋列車看海最舒服！晚上回孔德市場記得留些韓元現金。"
+        },
+        {
+          day: "Day 8",
+          date: "2/4（四）",
+          title: "退房、金浦機場（＋樂天 Mall）",
+          food: "簡單早餐／商場美食",
+          badgeType: "v2",
+          badgeText: "✨ V2 順逛補貨",
+          route: [
+            "整理行李退房 → 飯店附近吃簡單早餐",
+            "搭機場快線至金浦機場 → 若班機在下午，可先逛機場連通的「樂天百貨金浦機場店（Lotte Mall）」吃飯＋最後採買",
+            "辦理報到、退稅與快樂返程"
+          ],
+          transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車直達「金浦機場站」（僅 14–18 分鐘），地下通道直接連通樂天 Mall 與航廈。",
+          tips: "金浦機場動線小、通關快，旁邊又有全室內樂天 Mall，退房後不用煩惱去哪打發時間！"
+        }
+      ],
+      v1: [
+        {
+          day: "Day 1",
+          date: "1/28（四）",
+          title: "抵達、麻浦、弘大",
+          food: "月火食堂烤肉",
+          badgeType: "ok",
+          badgeText: "✅ 順遊 OK",
+          route: [
+            "抵達機場 → 飯店寄放行李／Check-in",
+            "下午：弘大入口站換錢所換少量韓元 ＋ 逛弘大商圈",
+            "晚餐：月火食堂烤肉（建議避開 18:30–19:30 尖峰或先取號）"
+          ],
+          transport: "金浦機場搭 AREX 機場快線普通車 14–18 分鐘直達弘大入口／孔德站。麻浦與弘大間搭地鐵 1–2 站或計程車約 10 分鐘。",
+          tips: "第一天排輕鬆逛街＋吃烤肉非常剛好！若要辦 WOWPASS，弘大入口站機台即可直接領卡儲值。"
+        },
+        {
+          day: "Day 2",
+          date: "1/29（五）",
+          title: "景福宮、北村、三清洞、益善洞",
+          food: "人蔘雞湯",
+          badgeType: "tip",
+          badgeText: "👟 步行量大",
+          route: [
+            "上午：景福宮（10:00 守門將交接儀式）",
+            "早午餐：土俗村蔘雞湯（建議 11:00 前到避開排隊）",
+            "下午：北村韓屋村 → 三清洞散步喝咖啡",
+            "傍晚：益善洞韓屋街逛街＋晚餐"
+          ],
+          transport: "搭地鐵 3 號線至「景福宮站」5 號出口。全區可步行串聯（北村到益善洞可搭計程車 5–8 分鐘省腳力），回程從「鐘路三街站」搭 5 號線直達孔德／麻浦。",
+          tips: "⚠️ 北村韓屋村住宅區實施觀光管制（17:00–翌日 10:00 禁入），務必排在白天！冬天記得穿好走的防滑鞋。"
+        },
+        {
+          day: "Day 3",
+          date: "1/30（六）",
+          title: "聖水洞、首爾林",
+          food: "韓式定食、咖啡",
+          badgeType: "tip",
+          badgeText: "👥 週六人潮多",
+          route: [
+            "上午 10:30 前抵達首爾林（冬日散步＋拍街景）",
+            "午餐：首爾林／聖水洞韓式定食",
+            "下午：聖水洞逛旗艦店、選物店（Dior、Tamburins、大林倉庫）＋ 咖啡廳"
+          ],
+          transport: "從弘大搭地鐵 2 號線直達「聖水站」或「纛島站」約 35 分鐘；從孔德可在往十里轉水仁盆唐線至「首爾林站」。",
+          tips: "週六聖水洞熱門快閃店與咖啡廳排隊人潮多，建議早點出門。冬天首爾林偏冷，散步 30–40 分鐘即可轉戰室內店鋪。"
+        },
+        {
+          day: "Day 4",
+          date: "1/31（日）",
+          title: "望遠市場、漢江騎車、延南洞、弘大",
+          food: "市場小吃、豬腳",
+          badgeType: "warn",
+          badgeText: "❄️ 建議調整騎車",
+          route: [
+            "中午：望遠市場掃街（炸雞丁、糖餅、可樂餅）",
+            "下午：望遠漢江公園（視天氣決定是否騎車，太冷改室內超商吃泡麵看江景）",
+            "傍晚：延南洞小店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
+          ],
+          transport: "搭地鐵 6 號線至「望遠站」2 號出口走 8 分鐘到市場。市場走到漢江公園約 15 分鐘（或搭麻浦 09 公車）。回延南洞／弘大搭計程車約 10 分鐘。",
+          tips: "⚠️ 1 月底漢江邊風極大（常低於 0°C），騎車容易凍傷！若太冷建議改去「汝矣島現代百貨」避寒逛街，再回延南洞吃豬腳。"
+        },
+        {
+          day: "Day 5",
+          date: "2/1（一）",
+          title: "南怡島、晨靜樹木園",
+          food: "加平辣炒雞排",
+          badgeType: "warn",
+          badgeText: "🚌 強烈建議跟團",
+          route: [
+            "上午：出發前往加平 → 搭渡輪進南怡島（賞冬日水杉林）",
+            "午餐：加平特色辣炒雞排",
+            "傍晚：晨靜樹木園（冬季限定「五色星光庭園展」點燈夜景！）",
+            "晚上：專車返回弘大／明洞"
+          ],
+          transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大早上上車最省力。【自行前往】須搭 ITX 青春列車到加平站再轉循環巴士／計程車，冬天等車較辛苦。",
+          tips: "1–2 月正好是晨靜樹木園最美的冬季點燈季（約 17:30 亮燈），跟一日團可一次看滿又不怕回程沒車。"
+        },
+        {
+          day: "Day 6",
+          date: "2/2（二）",
+          title: "星空圖書館、水族館、明洞",
+          food: "明洞餃子",
+          badgeType: "ok",
+          badgeText: "🏢 室內避寒日",
+          route: [
+            "上午～下午：三成站 COEX Mall（星空圖書館拍照 → COEX 水族館 → 室內商場逛街）",
+            "傍晚：移動至明洞商圈換錢、採購（Olive Young 旗艦店、伴手禮）",
+            "晚餐：明洞餃子（總店或分店，出餐極快）"
+          ],
+          transport: "從弘大搭地鐵 2 號線直達「三成站」約 45 分鐘（6 號出口連通 COEX）。傍晚再搭 2 號線往「乙支路入口站」約 35 分鐘即達明洞。",
+          tips: "前段全室內非常適合冬天！注意明洞餃子通常 20:30–21:00 打烊，建議 19:30 前抵達（店內先結帳，可刷卡）。"
+        },
+        {
+          day: "Day 7",
+          date: "2/3（三）",
+          title: "仁川中國城、童話村、月尾島",
+          food: "炸醬麵、孔德煎餅",
+          badgeType: "tip",
+          badgeText: "🚆 車程較長",
+          route: [
+            "上午：前往仁川站 → 仁川中國城拍照＋吃韓式炸醬麵",
+            "下午：松月洞童話村散步 → 月尾島看海（海風大可躲室內咖啡廳）",
+            "晚上：返回首爾「孔德站」→ 孔德市場煎餅一條街"
+          ],
+          transport: "搭地鐵 1 號線至終點「仁川站」（從弘大／孔德轉乘約 1 小時 15 分～1.5 小時）。仁川站到月尾島搭公車 45 號或月尾海洋列車。回程搭 1 號線至新吉轉 5 號線直達「孔德站」。",
+          tips: "月尾島靠海，冬天海風刺骨務必戴毛帽手套！孔德市場煎餅街晚上超熱鬧，記得留點韓元現金。"
+        },
+        {
+          day: "Day 8",
+          date: "2/4（四）",
+          title: "退房、金浦機場",
+          food: "簡單早餐",
+          badgeType: "ok",
+          badgeText: "✈️ 輕鬆返程",
+          route: [
+            "整理行李退房 → 飯店附近吃簡單早餐（吐司／飯捲／咖啡）",
+            "前往金浦機場辦理報到、退稅與最後補貨"
+          ],
+          transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車直達「金浦機場站」（僅 14–18 分鐘）。若行李太重，搭計程車約 25–35 分鐘（車資約 ₩20,000–₩28,000）。",
+          tips: "金浦機場動線小、通關快，但仍建議起飛前 2–2.5 小時抵達；若有紙本退稅單記得先辦完再進安檢。"
+        }
+      ]
+    };
 
     const checklistData = [
+      "旅伴投票決定要走 V2 冬季優化版 還是 V1 原始行程",
       "下載並登入 Naver Map（設定繁體中文）、Uber App",
       "預訂 Day 5（2/1）南怡島＋晨靜樹木園一日遊",
       "準備海外回饋 > 1.5% 的實體信用卡（VISA / Mastercard）",
@@ -598,45 +784,63 @@
       "護照正本隨身帶（單筆滿 ₩15,000 現場即時退稅必備）"
     ];
 
-    // Render Itinerary
     const daysList = document.getElementById("days-list");
-    itinerary.forEach((item, i) => {
-      const el = document.createElement("details");
-      el.className = "card day-card";
-      if (i === 0) el.open = true;
-      el.innerHTML = `
-        <summary>
-          <div style="min-width:0;">
-            <div class="day-meta">
-              <span class="day-num">${item.day}</span>
-              <span class="day-date">${item.date}</span>
-              <span class="badge badge-${item.badgeType}">${item.badgeText}</span>
+    const versionNote = document.getElementById("version-note");
+    const verBtns = document.querySelectorAll(".ver-btn");
+    let currentVersion = "v2";
+
+    function renderDays(ver) {
+      currentVersion = ver;
+      versionNote.innerHTML = versionNotes[ver];
+      verBtns.forEach(b => b.classList.toggle("active", b.dataset.version === ver));
+      daysList.innerHTML = "";
+
+      itineraries[ver].forEach((item, i) => {
+        const el = document.createElement("details");
+        el.className = "card day-card";
+        if (i === 0) el.open = true;
+        el.innerHTML = `
+          <summary>
+            <div style="min-width:0;">
+              <div class="day-meta">
+                <span class="day-num">${item.day}</span>
+                <span class="day-date">${item.date}</span>
+                <span class="badge badge-${item.badgeType}">${item.badgeText}</span>
+              </div>
+              <div class="day-title">${item.title}</div>
+              <div class="day-food">🍴 ${item.food}</div>
             </div>
-            <div class="day-title">${item.title}</div>
-            <div class="day-food">🍴 ${item.food}</div>
+            <svg class="chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="day-body">
+            <div>
+              <p class="section-label">📍 建議順遊動線</p>
+              <ul class="route-list">
+                ${item.route.map(r => `<li>${r}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="info-box">
+              <p class="section-label">🚇 交通怎麼搭</p>
+              <p>${item.transport}</p>
+            </div>
+            <div class="tip-box">
+              <p class="section-label">💡 重點提醒</p>
+              <p>${item.tips}</p>
+            </div>
           </div>
-          <svg class="chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </summary>
-        <div class="day-body">
-          <div>
-            <p class="section-label">📍 建議順遊動線</p>
-            <ul class="route-list">
-              ${item.route.map(r => `<li>${r}</li>`).join("")}
-            </ul>
-          </div>
-          <div class="info-box">
-            <p class="section-label">🚇 交通怎麼搭</p>
-            <p>${item.transport}</p>
-          </div>
-          <div class="tip-box">
-            <p class="section-label">💡 重點提醒</p>
-            <p>${item.tips}</p>
-          </div>
-        </div>
-      `;
-      daysList.appendChild(el);
+        `;
+        daysList.appendChild(el);
+      });
+    }
+
+    // Initial render
+    renderDays("v2");
+
+    // Version Switch
+    verBtns.forEach(btn => {
+      btn.addEventListener("click", () => renderDays(btn.dataset.version));
     });
 
     // Expand / Collapse
@@ -659,7 +863,7 @@
     });
 
     // Checklist with localStorage
-    const STORAGE_KEY = "seoul_trip_2027_checklist";
+    const STORAGE_KEY = "seoul_trip_2027_checklist_v2";
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
 
