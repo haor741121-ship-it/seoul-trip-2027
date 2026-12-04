@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="首爾冬遊" />
   <title>首爾 8 日冬遊（1/28–2/4）隨身攻略</title>
   <style>
     :root {
@@ -157,8 +159,8 @@
     /* Quick Action Strip on Home */
     .quick-strip {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 14px;
     }
     .quick-btn {
@@ -167,30 +169,85 @@
       background: var(--card);
       color: var(--text);
       border-radius: 14px;
-      padding: 12px;
-      text-align: left;
+      padding: 10px 8px;
+      text-align: center;
       cursor: pointer;
       box-shadow: var(--shadow);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 4px;
     }
     .quick-btn:active { transform: scale(0.98); }
     .quick-icon {
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1;
       flex-shrink: 0;
     }
     .quick-label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       display: block;
     }
     .quick-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       display: block;
     }
+
+    /* Compact Data Tables */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+    .mini-table th, .mini-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .mini-table th {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .mini-table tr:last-child td { border-bottom: none; }
+
+    /* Currency Converter */
+    .fx-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .fx-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .fx-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .fx-chip:active { transform: scale(0.97); }
+
+    /* Add-to-Home Tip */
+    .pwa-tip {
+      margin-top: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pwa-tip strong { color: var(--text); }
 
     /* Home Menu Grid */
     .home-grid {
@@ -636,17 +693,18 @@
       <div class="quick-strip">
         <button type="button" class="quick-btn" onclick="openDriverModal()">
           <span class="quick-icon">🚕</span>
-          <span>
-            <span class="quick-label">給司機看飯店</span>
-            <span class="quick-sub">韓文大字卡</span>
-          </span>
+          <span class="quick-label">司機大字卡</span>
+          <span class="quick-sub">飯店韓文</span>
         </button>
         <button type="button" class="quick-btn" onclick="navigate('etiquette', '🙏 禮節＆韓文救急卡', 'korean-section')">
           <span class="quick-icon">🗣️</span>
-          <span>
-            <span class="quick-label">韓文救急卡</span>
-            <span class="quick-sub">點餐退稅直接指</span>
-          </span>
+          <span class="quick-label">韓文救急卡</span>
+          <span class="quick-sub">點餐直接指</span>
+        </button>
+        <button type="button" class="quick-btn" onclick="navigate('payment', '💳 消費、匯率＆退稅', 'fx-section')">
+          <span class="quick-icon">💱</span>
+          <span class="quick-label">匯率換算機</span>
+          <span class="quick-sub">韓元 ⇄ 台幣</span>
         </button>
       </div>
 
@@ -697,6 +755,13 @@
         </div>
         <span id="home-progress" class="progress-pill">0 / 12</span>
       </button>
+
+      <!-- Add to Home Screen Tip -->
+      <div class="card pwa-tip">
+        <div style="font-weight:800; color:var(--text); margin-bottom:4px;">📲 把這份攻略變成手機桌面 App 圖示！</div>
+        <div>• <strong>iPhone (Safari)：</strong>點底部「分享 ⬆️」→「加入主畫面」</div>
+        <div>• <strong>Android (Chrome)：</strong>點右上角「⋮」→「新增至主畫面」</div>
+      </div>
     </section>
 
     <!-- ==================== VIEW: ITINERARY ==================== -->
@@ -821,6 +886,70 @@
     <!-- ==================== VIEW: PAYMENT ==================== -->
     <section id="view-payment" class="view">
       <div class="stack">
+        <!-- Currency Converter -->
+        <div id="fx-section" class="card guide-card">
+          <h2>💱 韓元 ↔ 台幣快速換算機（離線可用）</h2>
+          <div class="field" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <label for="fx-rate" style="margin:0; font-size:12px; color:var(--muted);">參考匯率：1 台幣 (TWD) ＝</label>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <input id="fx-rate" type="number" step="0.5" value="43" style="width:76px; padding:6px 8px; text-align:center; font-weight:700;" />
+              <span style="font-size:12px; font-weight:700;">韓元</span>
+            </div>
+          </div>
+
+          <div class="fx-grid">
+            <div class="field" style="margin:0;">
+              <label for="fx-krw">🇰🇷 韓元 (₩ KRW)</label>
+              <input id="fx-krw" type="number" inputmode="decimal" placeholder="例：38000" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="fx-twd">🇹🇼 台幣 (NT$ TWD)</label>
+              <input id="fx-twd" type="number" inputmode="decimal" placeholder="約多少台幣" />
+            </div>
+          </div>
+
+          <div class="fx-presets">
+            <button type="button" class="fx-chip" onclick="addKrw(1000)">+1,000</button>
+            <button type="button" class="fx-chip" onclick="addKrw(10000)">+1萬</button>
+            <button type="button" class="fx-chip" onclick="addKrw(50000)">+5萬</button>
+            <button type="button" class="fx-chip" style="color:var(--danger-text);" onclick="clearFx()">清除</button>
+          </div>
+        </div>
+
+        <!-- Tax Refund Table -->
+        <details class="card day-card" open>
+          <summary>
+            <div>
+              <div class="day-title" style="margin:0;">💸 韓國退稅門檻速查表（湊單必看）</div>
+              <div class="day-food">階梯式退稅，差一點點就能多退一筆！</div>
+            </div>
+            <svg class="chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="day-body" style="padding-top:10px;">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th>單筆消費金額（韓元）</th><th>約可退稅金額</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>₩15,000 – ₩29,999</td><td><strong>₩1,000</strong></td></tr>
+                <tr><td>₩30,000 – ₩49,999</td><td><strong>₩2,000</strong></td></tr>
+                <tr><td>₩50,000 – ₩74,999</td><td><strong>₩3,000</strong></td></tr>
+                <tr><td>₩75,000 – ₩99,999</td><td><strong>₩5,000</strong></td></tr>
+                <tr><td>₩100,000 – ₩124,999</td><td><strong>₩7,000</strong></td></tr>
+                <tr><td>₩150,000 – ₩174,999</td><td><strong>₩10,000</strong></td></tr>
+                <tr><td>₩200,000 – ₩224,999</td><td><strong>₩13,000</strong></td></tr>
+                <tr><td>₩300,000 以上</td><td><strong>約退 6%～7%</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="info-box">
+              <p class="section-label">✈️ 金浦機場退稅 3 步驟</p>
+              <p>① <strong>現場即時退稅</strong>（如 Olive Young）結帳已扣稅，機場免再辦。② <strong>紙本／電子退稅單</strong>：在機場託運前先到退稅機台掃描護照與單據（若單筆退稅額大於 ₩75,000 需給海關查驗商品）。③ 過安檢後至登機口附近退稅櫃檯領韓元或退刷信用卡。</p>
+            </div>
+          </div>
+        </details>
+
         <div class="card guide-card">
           <h2>🏆 黃金消費配比：信用卡 70% ＋ WOWPASS 20% ＋ 現金 10%</h2>
           <p>韓國是高度無現金社會，95% 以上店家都可刷卡，不需要換大筆韓元現鈔。</p>
@@ -886,6 +1015,53 @@
             <span class="tag">Stand Oil 包包</span>
           </div>
         </div>
+
+        <!-- Size Chart -->
+        <details class="card day-card">
+          <summary>
+            <div>
+              <div class="day-title" style="margin:0;">👟 韓國衣服／鞋子尺寸對照表</div>
+              <div class="day-food">買外套、球鞋前點開秒查（數字尺碼＆mm）</div>
+            </div>
+            <svg class="chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="day-body" style="padding-top:10px;">
+            <div>
+              <p class="section-label">👕 韓國上衣／外套尺寸</p>
+              <table class="mini-table">
+                <thead>
+                  <tr><th>韓國標示</th><th>國際尺碼</th><th>常見穿著參考</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>85</strong></td><td>XS</td><td>女版偏小</td></tr>
+                  <tr><td><strong>90</strong></td><td>S</td><td>女版合身 / 男 XS</td></tr>
+                  <tr><td><strong>95</strong></td><td>M</td><td>女版寬鬆 / 男 S–M</td></tr>
+                  <tr><td><strong>100</strong></td><td>L</td><td>男版標準 M–L</td></tr>
+                  <tr><td><strong>105</strong></td><td>XL</td><td>男版偏大 L–XL</td></tr>
+                  <tr><td><strong>110</strong></td><td>2XL</td><td>男版寬鬆 XL+</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <p class="section-label">👟 韓國鞋子尺寸（以腳長 mm 標示）</p>
+              <table class="mini-table">
+                <thead>
+                  <tr><th>韓國 (mm)</th><th>EU 歐碼</th><th>女 US</th><th>男 US</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>225 / 230</strong></td><td>36 / 36.5</td><td>5.5 / 6</td><td>—</td></tr>
+                  <tr><td><strong>235 / 240</strong></td><td>37.5 / 38</td><td>6.5 / 7</td><td>5.5 / 6</td></tr>
+                  <tr><td><strong>245 / 250</strong></td><td>38.5 / 39</td><td>7.5 / 8</td><td>6.5 / 7</td></tr>
+                  <tr><td><strong>255 / 260</strong></td><td>40 / 41</td><td>8.5 / 9</td><td>7.5 / 8</td></tr>
+                  <tr><td><strong>265 / 270</strong></td><td>42 / 42.5</td><td>—</td><td>8.5 / 9</td></tr>
+                  <tr><td><strong>275 / 280</strong></td><td>43 / 44</td><td>—</td><td>9.5 / 10</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
 
         <div class="card guide-card">
           <h2>🍲 冬天必吃韓國特色料理（加碼推薦）</h2>
@@ -1535,6 +1711,46 @@
       checkContainer.appendChild(label);
     });
     updateProgress();
+
+    // ==================== CURRENCY CONVERTER ====================
+    const FX_KEY = "seoul_trip_2027_fx_rate";
+    const fxRateEl = document.getElementById("fx-rate");
+    const fxKrwEl = document.getElementById("fx-krw");
+    const fxTwdEl = document.getElementById("fx-twd");
+
+    try {
+      const savedRate = localStorage.getItem(FX_KEY);
+      if (savedRate) fxRateEl.value = savedRate;
+    } catch (_) {}
+
+    function getRate() {
+      const r = parseFloat(fxRateEl.value);
+      return r > 0 ? r : 43;
+    }
+    fxRateEl.addEventListener("input", () => {
+      try { localStorage.setItem(FX_KEY, fxRateEl.value); } catch (_) {}
+      if (fxKrwEl.value) {
+        fxTwdEl.value = Math.round(parseFloat(fxKrwEl.value) / getRate());
+      }
+    });
+    fxKrwEl.addEventListener("input", () => {
+      const v = parseFloat(fxKrwEl.value);
+      fxTwdEl.value = isNaN(v) ? "" : Math.round(v / getRate());
+    });
+    fxTwdEl.addEventListener("input", () => {
+      const v = parseFloat(fxTwdEl.value);
+      fxKrwEl.value = isNaN(v) ? "" : Math.round(v * getRate());
+    });
+    function addKrw(amount) {
+      const cur = parseFloat(fxKrwEl.value) || 0;
+      const next = cur + amount;
+      fxKrwEl.value = next;
+      fxTwdEl.value = Math.round(next / getRate());
+    }
+    function clearFx() {
+      fxKrwEl.value = "";
+      fxTwdEl.value = "";
+    }
 
     // ==================== TOAST ====================
     let toastTimer;
