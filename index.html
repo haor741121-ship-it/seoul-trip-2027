@@ -518,8 +518,8 @@
     .version-card { padding: 12px; margin-bottom: 12px; }
     .version-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 4px;
@@ -530,9 +530,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 9px;
       cursor: pointer;
     }
@@ -878,7 +878,7 @@
         </div>
         <div id="countdown-pill" class="countdown-pill">⏳ 計算倒數中...</div>
         <p class="hero-desc">
-          專為手機設計的旅伴共享手冊：V1/V2 行程比較、地圖導航、自訂飯店韓文司機卡與行前清單。
+          專為手機設計的旅伴共享手冊：V1 / V2 / V3 行程比較、地圖導航、自訂飯店韓文司機卡與行前清單。
         </p>
       </header>
 
@@ -917,7 +917,7 @@
         <button type="button" class="menu-card" onclick="navigate('itinerary', '📅 每日行程')">
           <span class="menu-emoji">📅</span>
           <span class="menu-title">每日行程</span>
-          <span class="menu-desc">V1 / V2 切換、動線與 Naver Map</span>
+          <span class="menu-desc">V1 / V2 / V3 切換與 Naver Map</span>
         </button>
 
         <button type="button" class="menu-card" onclick="navigate('flight', '✈️ 航班＆住宿')">
@@ -973,8 +973,9 @@
     <section id="view-itinerary" class="view">
       <div class="card version-card">
         <div class="version-switch" role="tablist">
-          <button type="button" class="ver-btn active" data-version="v2">✨ V2 冬季優化版（推薦）</button>
-          <button type="button" class="ver-btn" data-version="v1">📋 V1 原始行程</button>
+          <button type="button" class="ver-btn active" data-version="v3">🌟 V3 精選（推）</button>
+          <button type="button" class="ver-btn" data-version="v2">✨ V2 冬季版</button>
+          <button type="button" class="ver-btn" data-version="v1">📋 V1 原始版</button>
         </div>
         <p id="version-note" class="version-note"></p>
       </div>
@@ -1462,11 +1463,142 @@
 
   <script>
     const versionNotes = {
-      v2: "<strong>V2 冬季優化重點：</strong>① 聖水洞移到週二平日避開大排隊 ② 漢江騎車改汝矣島現代百貨避寒 ③ 月尾島改搭室內海洋列車 ④ 返程加碼金浦機場樂天 Mall。",
-      v1: "<strong>V1 原始行程：</strong>完整保留原本 8 天順序與美食，並附上冬季低溫與週末人潮的實戰提醒，方便跟 V2 對照。"
+      v3: "<strong>🌟 V3 市區精選版（最順推！）：</strong>免奔波仁川 3 小時！Day 4 全江南（COEX＋奉恩寺＋狎鷗亭）、Day 7 全中區經典（廣藏市場＋南山韓屋村＋首爾塔＋明洞），完全不跨漢江趕場。",
+      v2: "<strong>✨ V2 冬季優化版：</strong>保留仁川月尾海洋列車，將聖水洞移至平日、漢江騎車改汝矣島現代百貨避寒、返程加金浦樂天 Mall。",
+      v1: "<strong>📋 V1 原始行程：</strong>完整保留最初 8 天順序與美食，方便跟 V2 / V3 對照討論。"
     };
 
     const itineraries = {
+      v3: [
+        {
+          day: "Day 1", date: "1/28（四）", title: "金浦機場、麻浦、弘大", food: "月火食堂烤肉",
+          badgeType: "ok", badgeText: "✈️ 抵達休息",
+          maps: [{ label: "金浦機場", q: "김포국제공항" }, { label: "弘大入口站", q: "홍대입구역" }, { label: "月火食堂", q: "월화식당" }],
+          route: [
+            "金浦機場抵達 → 搭 AREX 機場快線至麻浦／弘大飯店寄放行李",
+            "下午：弘大入口站換錢所換少量韓元 ＋ 輕鬆逛弘大商圈",
+            "晚餐：月火食堂烤肉（建議避開 18:30–19:30 尖峰或先取號）"
+          ],
+          transport: "金浦機場搭 AREX 機場快線普通車 14–18 分鐘直達弘大入口／孔德站，首日最省力。",
+          tips: "抵達日不排趕場行程最舒服！要辦 WOWPASS 可直接在弘大入口站機台領卡儲值。"
+        },
+        {
+          day: "Day 2", date: "1/29（五）", title: "景福宮、北村、三清洞、益善洞、清溪川", food: "土俗村人蔘雞湯",
+          badgeType: "tip", badgeText: "🏯 歷史文化",
+          maps: [
+            { label: "景福宮", q: "경복궁" },
+            { label: "土俗村蔘雞湯", q: "토속촌 삼계탕" },
+            { label: "北村韓屋村", q: "북촌한옥마을" },
+            { label: "益善洞", q: "익선동 한옥거리" },
+            { label: "清溪川", q: "청계광장" }
+          ],
+          route: [
+            "上午：景福宮（10:00 守門將交接儀式）→ 早午餐：土俗村蔘雞湯（11:00 前避排隊）",
+            "下午：北村韓屋村（務必 17:00 管制前走完）→ 三清洞散步喝咖啡",
+            "傍晚：益善洞韓屋街逛街＋晚餐 → 散步至清溪川看冬季燈飾夜景"
+          ],
+          transport: "地鐵 3 號線「景福宮站」5 號出口起走，全區步行串聯（北村到益善洞可搭計程車省腳力），回程從光化門／鐘路三街搭 5 號線直達孔德／麻浦。",
+          tips: "⚠️ 北村住宅區 17:00 實施觀光管制；晚上清溪川冬天風偏大，拍完夜景別久留。"
+        },
+        {
+          day: "Day 3", date: "1/30（六）", title: "現代百貨、望遠市場、延南洞、弘大", food: "市場小吃、弘大豬腳",
+          badgeType: "v2", badgeText: "🛍️ 美食購物",
+          maps: [
+            { label: "汝矣島現代百貨", q: "더현대 서울" },
+            { label: "望遠市場", q: "망원시장" },
+            { label: "延南洞", q: "연남동" }
+          ],
+          route: [
+            "上午 10:30 開門直衝「汝矣島現代百貨 The Hyundai Seoul」（週六早去最不擠！）",
+            "下午：移動至「望遠市場」掃小吃（炸雞丁、糖餅、可樂餅、冬季大草莓）",
+            "傍晚：延南洞選物店＆咖啡廳 → 弘大吃豬腳（百年百歲／豬腳小姐）"
+          ],
+          transport: "搭 5 號線至汝矣渡口站（或計程車）抵現代百貨 → 搭計程車約 12 分鐘直達望遠市場 → 搭公車或計程車 10 分鐘回延南洞／弘大。",
+          tips: "✨ 週六現代百貨下午人潮驚人，10:30 開門先逛最順！望遠市場下午 2–3 點小吃攤都開著，吃飽再逛延南洞剛剛好。"
+        },
+        {
+          day: "Day 4", date: "1/31（日）", title: "COEX、水族館、奉恩寺、狎鷗亭", food: "江南美食 / 倫敦貝果",
+          badgeType: "v2", badgeText: "💎 江南商圈",
+          maps: [
+            { label: "星空圖書館", q: "별마당 도서관" },
+            { label: "COEX 水族館", q: "코엑스 아쿠아리움" },
+            { label: "奉恩寺", q: "봉은사" },
+            { label: "狎鷗亭羅德奧", q: "압구정로데오거리" }
+          ],
+          route: [
+            "上午～中午：三成站 COEX Mall（星空圖書館拍照 → COEX 水族館 → 室內用餐）",
+            "下午：步行 5 分鐘到對面「奉恩寺」拍江南高樓與古寺同框美景",
+            "傍晚：前往「狎鷗亭羅德奧街」逛潮牌（Wiggle Wiggle、Haus Dosan、倫敦貝果分店）＋ 吃晚餐"
+          ],
+          transport: "弘大搭地鐵 2 號線直達「三成站」6 號出口連通 COEX；奉恩寺站搭 9 號線轉水仁盆唐線（或計程車 10 分鐘）至狎鷗亭羅德奧站。",
+          tips: "✨ V3 超讚升級！整天集中江南不跨漢江趕場；若同行大人對水族館興趣不大，也可略過水族館多留時間逛狎鷗亭。"
+        },
+        {
+          day: "Day 5", date: "2/1（一）", title: "南怡島、晨靜樹木園", food: "加平辣炒雞排",
+          badgeType: "ok", badgeText: "❄️ 冬季自然",
+          maps: [
+            { label: "南怡島", q: "남이섬" },
+            { label: "晨靜樹木園", q: "아침고요수목원" }
+          ],
+          route: [
+            "上午：弘大集合搭一日團專車前往加平 → 搭渡輪進南怡島（賞冬日水杉林）",
+            "午餐：加平特色辣炒雞排",
+            "傍晚：晨靜樹木園（冬季限定「五色星光庭園展」17:30 點燈夜景！）",
+            "晚上：專車返回弘大／明洞"
+          ],
+          transport: "【首選】預訂 KKday / Klook「南怡島＋晨靜樹木園一日遊」，弘大早上上車免轉車吹冷風，週一郊區最不塞車！",
+          tips: "1–2 月正是冬季星光點燈最美時期，記得穿最暖＋帶暖暖包與行動電源。"
+        },
+        {
+          day: "Day 6", date: "2/2（二）", title: "首爾林、聖水洞、DDP", food: "韓式定食、名店咖啡",
+          badgeType: "v2", badgeText: "🎨 文創潮流",
+          maps: [
+            { label: "首爾林", q: "서울숲" },
+            { label: "聖水站", q: "성수역" },
+            { label: "東大門 DDP", q: "동대문디자인플라자" }
+          ],
+          route: [
+            "上午 10:30：首爾林冬日散步拍街景 → 午餐吃韓式定食",
+            "下午：聖水洞逛旗艦店、香氛選物（Dior、Tamburins、Matin Kim、大林倉庫）＋ 咖啡廳",
+            "晚上：搭 2 號線順遊「東大門設計廣場 DDP」看流線建築夜景（或順逛批發商場）"
+          ],
+          transport: "弘大搭地鐵 2 號線直達「聖水站」；聖水站搭 2 號線僅 4 站（約 10 分鐘）即達「東大門歷史文化公園站（DDP）」，一路順到底！",
+          tips: "週二平日逛聖水洞排隊時間少一半！DDP 晚上點燈超好拍。"
+        },
+        {
+          day: "Day 7", date: "2/3（三）", title: "廣藏市場、南山韓屋村、首爾塔、明洞", food: "綠豆煎餅、明洞餃子",
+          badgeType: "v2", badgeText: "🗼 經典景點",
+          maps: [
+            { label: "廣藏市場", q: "광장시장" },
+            { label: "南山谷韓屋村", q: "남산골한옥마을" },
+            { label: "N 首爾塔", q: "N서울타워" },
+            { label: "明洞餃子", q: "명동교자 본점" }
+          ],
+          route: [
+            "早午餐：廣藏市場（綠豆煎餅、麻藥飯捲、生拌牛肉、糯米麻花捲）",
+            "下午：南山谷韓屋村（免費入園、約逛 40 分鐘）→ 明洞商圈大採購（Olive Young 旗艦店、伴手禮）",
+            "傍晚：搭南山纜車上「N 首爾塔」看日落＋首爾百萬夜景",
+            "晚餐：下山吃「明洞餃子」（注意 20:30–21:00 打烊，或先吃完再上塔！）"
+          ],
+          transport: "鐘路五街站（廣藏市場）→ 忠武路站（南山谷韓屋村）→ 明洞站 → 步行 10 分鐘至南山纜車站，一路往南零回頭路！",
+          tips: "✨ V3 亮點：把明洞與首爾塔排同一天超順！若想順便逛「首爾站樂天超市」掃伴手禮，明洞搭計程車過去只要 8 分鐘。"
+        },
+        {
+          day: "Day 8", date: "2/4（四）", title: "退房、金浦樂天 Mall、機場", food: "簡單早餐／商場美食",
+          badgeType: "ok", badgeText: "✈️ 輕鬆回程",
+          maps: [
+            { label: "金浦樂天 Mall", q: "롯데몰 김포공항점" },
+            { label: "金浦機場", q: "김포국제공항" }
+          ],
+          route: [
+            "整理行李退房 → 搭機場快線直達金浦機場",
+            "逛機場連通的「樂天百貨金浦機場店（Lotte Mall）」吃飯＋最後伴手禮補貨",
+            "前往航廈辦理報到、退稅與快樂返程"
+          ],
+          transport: "從弘大入口站／孔德站搭 AREX 機場快線普通車 14–18 分鐘直達「金浦機場站」，地下通道直接連通樂天 Mall 與航廈。",
+          tips: "金浦機場通關較快，但仍建議起飛前 2–2.5 小時抵航廈辦理退稅與報到。"
+        }
+      ],
       v2: [
         {
           day: "Day 1", date: "1/28（四）", title: "抵達、麻浦、弘大", food: "月火食堂烤肉",
@@ -1787,7 +1919,7 @@
     const daysList = document.getElementById("days-list");
     const versionNote = document.getElementById("version-note");
     const verBtns = document.querySelectorAll(".ver-btn");
-    let currentVersion = "v2";
+    let currentVersion = "v3";
 
     const DAY_NOTES_KEY = "seoul_trip_2027_day_notes_v1";
     let dayNotes = {};
@@ -1848,11 +1980,11 @@
         daysList.appendChild(el);
       });
     }
-    renderDays("v2");
+    renderDays("v3");
 
     // Render Today Banner on Home if within 1/28–2/4
     if (todayIdx >= 0) {
-      const todayItem = itineraries.v2[todayIdx];
+      const todayItem = itineraries.v3[todayIdx];
       const slot = document.getElementById("today-banner-slot");
       slot.innerHTML = `
         <button type="button" class="today-banner" onclick="openSpecificDay(${todayIdx})">
@@ -2162,15 +2294,15 @@
 
       const hits = [];
 
-      // Search V2 Days
-      itineraries.v2.forEach((d, i) => {
+      // Search V3 Days (latest recommended)
+      itineraries.v3.forEach((d, i) => {
         const hay = `${d.day} ${d.date} ${d.title} ${d.food} ${d.route.join(" ")} ${d.transport} ${d.tips}`.toLowerCase();
         if (hay.includes(q)) {
           hits.push({
             tag: `📅 ${d.day}（${d.date}）`,
             title: d.title,
             sub: `🍴 ${d.food}`,
-            action: () => openSpecificDay(i, "v2")
+            action: () => openSpecificDay(i, "v3")
           });
         }
       });
