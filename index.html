@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="首爾冬遊" />
+  <link rel="manifest" href="./manifest.json" />
   <title>首爾 8 日冬遊（1/28–2/4）隨身攻略</title>
   <style>
     :root {
@@ -248,6 +249,92 @@
       color: var(--muted);
     }
     .pwa-tip strong { color: var(--text); }
+
+    /* Home Search */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 36px 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface);
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+    .search-results {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-results.show { display: flex; }
+    .search-hit {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .search-hit-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .search-hit-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .search-hit-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Today Banner */
+    .today-banner {
+      appearance: none;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
     /* Home Menu Grid */
     .home-grid {
@@ -689,6 +776,17 @@
         </p>
       </header>
 
+      <!-- Today Auto Banner (shown 1/28–2/4) -->
+      <div id="today-banner-slot"></div>
+
+      <!-- Home Quick Search -->
+      <div class="search-wrap">
+        <input id="home-search" class="search-input" type="search" placeholder="🔍 搜尋行程、美食、退稅、草莓、博愛座、韓文..." autocomplete="off" />
+        <button type="button" id="search-clear" class="search-clear" aria-label="清除搜尋">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+
+      <div id="home-main-menu">
       <!-- Quick Emergency Tools -->
       <div class="quick-strip">
         <button type="button" class="quick-btn" onclick="openDriverModal()">
@@ -758,9 +856,10 @@
 
       <!-- Add to Home Screen Tip -->
       <div class="card pwa-tip">
-        <div style="font-weight:800; color:var(--text); margin-bottom:4px;">📲 把這份攻略變成手機桌面 App 圖示！</div>
+        <div style="font-weight:800; color:var(--text); margin-bottom:4px;">📲 把這份攻略變成手機桌面 App 圖示（支援離線開啟）！</div>
         <div>• <strong>iPhone (Safari)：</strong>點底部「分享 ⬆️」→「加入主畫面」</div>
         <div>• <strong>Android (Chrome)：</strong>點右上角「⋮」→「新增至主畫面」</div>
+      </div>
       </div>
     </section>
 
@@ -1418,16 +1517,39 @@
       "環保摺疊購物袋、腸胃藥／感冒藥、護照正本（隨身退稅必備）"
     ];
 
-    // ==================== NAVIGATION ====================
+    // ==================== HELPERS & TODAY DETECTION ====================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const tripDates = [
+      [1, 28], [1, 29], [1, 30], [1, 31],
+      [2, 1], [2, 2], [2, 3], [2, 4]
+    ];
+    function getTodayIndex() {
+      const now = new Date();
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      return tripDates.findIndex(([tm, td]) => tm === m && td === d);
+    }
+    const todayIdx = getTodayIndex();
+
+    // ==================== NAVIGATION (WITH HISTORY / BACK GESTURE) ====================
     let currentView = "home";
     const topbar = document.getElementById("topbar");
     const topbarTitle = document.getElementById("topbar-title");
     const fabHome = document.getElementById("fab-home");
 
-    function navigate(viewId, title, scrollToId) {
+    function applyView(viewId, title, scrollToId) {
       currentView = viewId;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + viewId).classList.add("active");
+      const targetEl = document.getElementById("view-" + viewId);
+      if (targetEl) targetEl.classList.add("active");
 
       if (viewId === "home") {
         topbar.classList.remove("show");
@@ -1448,7 +1570,27 @@
       }
     }
 
-    function goHome() { navigate("home"); }
+    function navigate(viewId, title, scrollToId) {
+      if (viewId !== currentView) {
+        try {
+          history.pushState({ view: viewId, title: title || "" }, "");
+        } catch (_) {}
+      }
+      applyView(viewId, title, scrollToId);
+    }
+
+    function goHome() {
+      if (currentView === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (history.state && history.state.view && history.state.view !== "home") {
+        history.back();
+      } else {
+        applyView("home");
+      }
+    }
+
     function handleFab() {
       if (currentView === "home") {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1457,23 +1599,41 @@
       }
     }
 
+    window.addEventListener("popstate", (e) => {
+      if (document.getElementById("big-modal").classList.contains("open")) {
+        closeModal();
+      }
+      const st = e.state;
+      if (st && st.view && st.view !== "home") {
+        applyView(st.view, st.title || "");
+      } else {
+        applyView("home");
+      }
+    });
+
     // ==================== ITINERARY ====================
     const daysList = document.getElementById("days-list");
     const versionNote = document.getElementById("version-note");
     const verBtns = document.querySelectorAll(".ver-btn");
+    let currentVersion = "v2";
 
-    function renderDays(ver) {
+    function renderDays(ver, openDayIdx) {
+      currentVersion = ver;
       versionNote.innerHTML = versionNotes[ver];
       verBtns.forEach(b => b.classList.toggle("active", b.dataset.version === ver));
       daysList.innerHTML = "";
 
+      const defaultOpen = typeof openDayIdx === "number" ? openDayIdx : (todayIdx >= 0 ? todayIdx : 0);
+
       itineraries[ver].forEach((item, i) => {
         const el = document.createElement("details");
         el.className = "card day-card";
-        if (i === 0) el.open = true;
+        el.id = `day-card-${i}`;
+        if (i === defaultOpen) el.open = true;
         const mapHtml = (item.maps || []).map(m =>
           `<a class="map-pill" href="https://map.naver.com/p/search/${encodeURIComponent(m.q)}" target="_blank" rel="noopener">📍 ${m.label}</a>`
         ).join("");
+        const todayBadge = i === todayIdx ? `<span class="badge badge-danger">📍 今天</span>` : "";
 
         el.innerHTML = `
           <summary>
@@ -1481,6 +1641,7 @@
               <div class="day-meta">
                 <span class="day-num">${item.day}</span>
                 <span class="day-date">${item.date}</span>
+                ${todayBadge}
                 <span class="badge badge-${item.badgeType}">${item.badgeText}</span>
               </div>
               <div class="day-title">${item.title}</div>
@@ -1504,6 +1665,26 @@
       });
     }
     renderDays("v2");
+
+    // Render Today Banner on Home if within 1/28–2/4
+    if (todayIdx >= 0) {
+      const todayItem = itineraries.v2[todayIdx];
+      const slot = document.getElementById("today-banner-slot");
+      slot.innerHTML = `
+        <button type="button" class="today-banner" onclick="openSpecificDay(${todayIdx})">
+          <div>
+            <div style="font-size:11.5px; font-weight:800; color:var(--primary);">📍 今日行程（${todayItem.day}・${todayItem.date}）</div>
+            <div style="font-size:14px; font-weight:800; margin-top:2px;">${todayItem.title}</div>
+          </div>
+          <span style="font-size:12px; font-weight:800; color:var(--primary); flex-shrink:0;">查看 →</span>
+        </button>
+      `;
+    }
+
+    function openSpecificDay(idx, ver) {
+      renderDays(ver || currentVersion, idx);
+      navigate("itinerary", "📅 每日行程", `day-card-${idx}`);
+    }
 
     verBtns.forEach(btn => btn.addEventListener("click", () => renderDays(btn.dataset.version)));
     document.getElementById("expand-all").addEventListener("click", () => {
@@ -1548,8 +1729,8 @@
         wrap.style.cursor = "pointer";
         wrap.innerHTML = `
           <div style="min-width:0; flex:1;">
-            <div class="phrase-zh">⭐ ${p.zh}</div>
-            <div class="phrase-ko">${p.ko}</div>
+            <div class="phrase-zh">⭐ ${escapeHtml(p.zh)}</div>
+            <div class="phrase-ko">${escapeHtml(p.ko)}</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
             <span style="font-size:18px;">🔍</span>
@@ -1641,16 +1822,31 @@
       if (!silent) showToast("✅ 已儲存到手機！");
     }
 
-    // Load from URL hash (#trip=...) or localStorage
+    // Load from URL hash (#trip=...) or localStorage (supports trip + customPhrases, clears hash after import)
     (function loadTripInfo() {
       let loaded = false;
       if (location.hash.startsWith("#trip=")) {
         try {
           const decoded = JSON.parse(decodeURIComponent(atob(location.hash.slice(6))));
-          setTripObj(decoded);
-          saveTripInfo(true);
+          if (decoded && decoded.trip) {
+            setTripObj(decoded.trip);
+            saveTripInfo(true);
+            if (Array.isArray(decoded.phrases)) {
+              decoded.phrases.forEach(p => {
+                if (p && p.zh && p.ko && !customPhrases.some(x => x.zh === p.zh && x.ko === p.ko)) {
+                  customPhrases.push({ zh: String(p.zh), ko: String(p.ko) });
+                }
+              });
+              saveCustomPhrases();
+              renderPhrases();
+            }
+          } else {
+            setTripObj(decoded);
+            saveTripInfo(true);
+          }
           loaded = true;
-          showToast("✅ 已自動匯入旅伴分享的飯店與航班資訊！");
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+          showToast("✅ 已匯入旅伴分享的飯店、航班與自訂韓文！");
         } catch (_) {}
       }
       if (!loaded) {
@@ -1675,10 +1871,11 @@
 
     function copyShareUrl() {
       saveTripInfo(true);
-      const encoded = btoa(encodeURIComponent(JSON.stringify(getTripObj())));
+      const payload = { trip: getTripObj(), phrases: customPhrases };
+      const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
       const url = location.origin + location.pathname + "#trip=" + encoded;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast("🔗 已複製分享網址，貼到 LINE 即可同步！"));
+        navigator.clipboard.writeText(url).then(() => showToast("🔗 已複製分享網址（含飯店與自訂韓文）！"));
       } else {
         prompt("請複製以下網址分享給旅伴：", url);
       }
@@ -1750,6 +1947,111 @@
     function clearFx() {
       fxKrwEl.value = "";
       fxTwdEl.value = "";
+    }
+
+    // ==================== HOME INSTANT SEARCH ====================
+    const staticSearchIndex = [
+      { tag: "🚇 交通＆App", title: "金浦機場快線 AREX・交通卡・氣候同行卡", sub: "WOWPASS、T-money、Naver Map、Papago、Uber、CatchTable", view: "transport", viewTitle: "🚇 交通＆必裝 App" },
+      { tag: "💳 消費＆匯率", title: "韓元台幣換算機・信用卡・WOWPASS・現金", sub: "匯率計算、KRW 韓元結帳、實體卡、換錢所", view: "payment", viewTitle: "💳 消費、匯率＆退稅", scrollId: "fx-section" },
+      { tag: "💸 退稅速查", title: "韓國退稅門檻速查表・金浦機場退稅步驟", sub: "單筆滿 ₩15,000、護照、現場即時退稅、紙本退稅單", view: "payment", viewTitle: "💳 消費、匯率＆退稅" },
+      { tag: "🛍️ 必買＆美食", title: "Olive Young・樂天超市・聖水潮牌・冬季大草莓", sub: "Torriden、Biodance、HBAF、Tamburins、馬鈴薯排骨湯、雪濃湯、炸雞、海關肉類禁止", view: "shopping", viewTitle: "🛍️ 必買＆美食" },
+      { tag: "👟 尺寸對照", title: "韓國衣服數字碼（85–110）＆鞋子 mm 對照表", sub: "上衣外套尺寸、球鞋 US / EU 對照", view: "shopping", viewTitle: "🛍️ 必買＆美食" },
+      { tag: "🙏 禮節＆注意", title: "用餐禮節・博愛座大忌・公車禁飲料・洋蔥式穿搭", sub: "不端碗、電子入境卡、行動電源夾鏈袋、220V 轉接頭、1330 中文熱線、不便險", view: "etiquette", viewTitle: "🙏 禮節＆注意" },
+      { tag: "✈️ 航班＆住宿", title: "自訂飯店韓文地址・司機大字卡・分享網址", sub: "Papago 翻譯飯店、班機時間、備忘錄", view: "flight", viewTitle: "✈️ 航班＆住宿" },
+      { tag: "✅ 行前清單", title: "12 項行前確認清單（自動記憶勾選）", sub: "保險、網卡、eSIM、常備藥、環保購物袋、護照", view: "checklist", viewTitle: "✅ 行前確認清單" }
+    ];
+
+    const searchInput = document.getElementById("home-search");
+    const searchClear = document.getElementById("search-clear");
+    const searchResults = document.getElementById("search-results");
+    const homeMainMenu = document.getElementById("home-main-menu");
+
+    function runSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle("show", q.length > 0);
+      if (!q) {
+        searchResults.classList.remove("show");
+        searchResults.innerHTML = "";
+        homeMainMenu.style.display = "";
+        return;
+      }
+
+      const hits = [];
+
+      // Search V2 Days
+      itineraries.v2.forEach((d, i) => {
+        const hay = `${d.day} ${d.date} ${d.title} ${d.food} ${d.route.join(" ")} ${d.transport} ${d.tips}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            tag: `📅 ${d.day}（${d.date}）`,
+            title: d.title,
+            sub: `🍴 ${d.food}`,
+            action: () => openSpecificDay(i, "v2")
+          });
+        }
+      });
+
+      // Search Korean Phrases (built-in + custom)
+      [...koreanPhrases, ...customPhrases].forEach(p => {
+        const hay = `${p.zh} ${p.ko} ${p.rom || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            tag: "🗣️ 韓文救急卡（點此放大）",
+            title: p.zh,
+            sub: p.ko,
+            action: () => openBigModal(p.zh, p.ko, p.rom || "")
+          });
+        }
+      });
+
+      // Search Static Guides
+      staticSearchIndex.forEach(item => {
+        const hay = `${item.tag} ${item.title} ${item.sub}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            tag: item.tag,
+            title: item.title,
+            sub: item.sub,
+            action: () => navigate(item.view, item.viewTitle, item.scrollId)
+          });
+        }
+      });
+
+      homeMainMenu.style.display = "none";
+      searchResults.classList.add("show");
+      searchResults.innerHTML = "";
+
+      if (hits.length === 0) {
+        searchResults.innerHTML = `<div class="card guide-card" style="text-align:center; color:var(--muted);">找不到「${escapeHtml(searchInput.value.trim())}」相關內容</div>`;
+        return;
+      }
+
+      hits.slice(0, 12).forEach(h => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-hit";
+        btn.innerHTML = `
+          <div class="search-hit-tag">${escapeHtml(h.tag)}</div>
+          <div class="search-hit-title">${escapeHtml(h.title)}</div>
+          <div class="search-hit-sub">${escapeHtml(h.sub)}</div>
+        `;
+        btn.addEventListener("click", h.action);
+        searchResults.appendChild(btn);
+      });
+    }
+
+    searchInput.addEventListener("input", runSearch);
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      runSearch();
+      searchInput.focus();
+    });
+
+    // ==================== PWA SERVICE WORKER ====================
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
 
     // ==================== TOAST ====================

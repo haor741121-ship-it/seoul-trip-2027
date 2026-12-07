@@ -1,0 +1,17 @@
+{
+  "name": "首爾 8 日冬遊隨身攻略（1/28–2/4）",
+  "short_name": "首爾冬遊",
+  "description": "首爾 8 天 7 夜冬季旅遊隨身手冊：V1/V2 行程、交通、匯率換算、退稅、韓文救急卡與行前清單。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='96'%3E%F0%9F%87%B0%F0%9F%87%B7%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
