@@ -33,7 +33,7 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #0b1120;
         --card: #131c31;
         --surface: #0f172a;
@@ -55,6 +55,29 @@
         --v2-text: #38bdf8;
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
       }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #131c31;
+      --surface: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-text: #ffffff;
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-text: #34d399;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-text: #fbbf24;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --danger-text: #f87171;
+      --tip-bg: rgba(129, 140, 248, 0.18);
+      --tip-text: #a5b4fc;
+      --v2-bg: rgba(56, 189, 248, 0.18);
+      --v2-text: #38bdf8;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -334,6 +357,85 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    /* Theme Toggle & Countdown */
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .theme-btn {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .countdown-pill {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Emergency Dial Grid */
+    .sos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sos-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .sos-num { font-size: 15px; font-weight: 900; color: var(--danger-text); }
+    .sos-label { font-size: 11.5px; color: var(--muted); }
+
+    /* Day Personal Note */
+    .day-note-box textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    /* Expense Split List */
+    .exp-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
     }
 
     /* Home Menu Grid */
@@ -769,8 +871,12 @@
             <p class="eyebrow">SEOUL WINTER TRIP ・ 8天7夜</p>
             <h1>首爾冬遊隨身攻略</h1>
           </div>
-          <span class="season-pill">1/28 – 2/4</span>
+          <div class="hero-actions">
+            <span class="season-pill">1/28 – 2/4</span>
+            <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button>
+          </div>
         </div>
+        <div id="countdown-pill" class="countdown-pill">⏳ 計算倒數中...</div>
         <p class="hero-desc">
           專為手機設計的旅伴共享手冊：V1/V2 行程比較、地圖導航、自訂飯店韓文司機卡與行前清單。
         </p>
@@ -1015,6 +1121,48 @@
           </div>
         </div>
 
+        <!-- Expense Splitter (AA) -->
+        <details id="expense-section" class="card day-card">
+          <summary>
+            <div>
+              <div class="day-title" style="margin:0;">💰 旅伴簡易記帳／分帳（AA 制）</div>
+              <div class="day-food">記誰先墊錢、自動換算台幣並一鍵貼 LINE 對帳</div>
+            </div>
+            <svg class="chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="day-body" style="padding-top:10px;">
+            <div class="fx-grid">
+              <div class="field" style="margin:0;">
+                <label for="exp-title">項目名稱</label>
+                <input id="exp-title" type="text" placeholder="例：月火食堂烤肉" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="exp-krw">金額（韓元 ₩）</label>
+                <input id="exp-krw" type="number" inputmode="decimal" placeholder="例：85000" />
+              </div>
+            </div>
+            <div class="fx-grid">
+              <div class="field" style="margin:0;">
+                <label for="exp-payer">誰先付的？</label>
+                <input id="exp-payer" type="text" placeholder="例：小明 / 我" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="exp-split">平分人數</label>
+                <input id="exp-split" type="number" min="1" max="20" value="2" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addExpense()">➕ 記一筆</button>
+            <div id="exp-summary" class="info-box" style="display:none;"></div>
+            <div id="exp-list" class="stack"></div>
+            <div class="btn-row" id="exp-actions" style="display:none; margin-top:4px;">
+              <button type="button" class="btn btn-green" onclick="copyExpenseReport()">📋 複製對帳貼 LINE</button>
+              <button type="button" class="btn btn-secondary" style="color:var(--danger-text);" onclick="clearExpenses()">🗑️ 清空記帳</button>
+            </div>
+          </div>
+        </details>
+
         <!-- Tax Refund Table -->
         <details class="card day-card" open>
           <summary>
@@ -1257,6 +1405,30 @@
             <li><strong>低溫手機掉電快：</strong>必帶行動電源，沒拍照時手機放內袋保暖。</li>
             <li><strong>緊急中文熱線：</strong>韓國旅遊諮詢 <strong>1330</strong>（24 小時中文服務）。</li>
           </ul>
+        </div>
+
+        <!-- Emergency One-Tap Dial -->
+        <div id="sos-section" class="card guide-card">
+          <h2>🆘 緊急聯絡一鍵撥號（安心備用）</h2>
+          <p style="margin:0 0 6px;">手機點擊即可直接撥號，萬一護照遺失或突發狀況免慌張。</p>
+          <div class="sos-grid">
+            <a class="sos-btn" href="tel:1330">
+              <span class="sos-num">📞 1330</span>
+              <span class="sos-label">24H 中文旅遊諮詢</span>
+            </a>
+            <a class="sos-btn" href="tel:112">
+              <span class="sos-num">🚓 112</span>
+              <span class="sos-label">韓國報警專線</span>
+            </a>
+            <a class="sos-btn" href="tel:119">
+              <span class="sos-num">🚑 119</span>
+              <span class="sos-label">救護車 / 火警</span>
+            </a>
+            <a class="sos-btn" href="tel:+821090802761">
+              <span class="sos-num">🇹🇼 台北代表部</span>
+              <span class="sos-label">24H 急難救助專線</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1617,6 +1789,14 @@
     const verBtns = document.querySelectorAll(".ver-btn");
     let currentVersion = "v2";
 
+    const DAY_NOTES_KEY = "seoul_trip_2027_day_notes_v1";
+    let dayNotes = {};
+    try { dayNotes = JSON.parse(localStorage.getItem(DAY_NOTES_KEY) || "{}"); } catch (_) {}
+    function saveDayNote(dayIdx, val) {
+      dayNotes[dayIdx] = val;
+      try { localStorage.setItem(DAY_NOTES_KEY, JSON.stringify(dayNotes)); } catch (_) {}
+    }
+
     function renderDays(ver, openDayIdx) {
       currentVersion = ver;
       versionNote.innerHTML = versionNotes[ver];
@@ -1659,6 +1839,10 @@
             ${mapHtml ? `<div><p class="section-label">🗺️ 一鍵開啟 Naver Map</p><div class="map-links">${mapHtml}</div></div>` : ""}
             <div class="info-box"><p class="section-label">🚇 交通怎麼搭</p><p>${item.transport}</p></div>
             <div class="tip-box"><p class="section-label">💡 重點提醒</p><p>${item.tips}</p></div>
+            <div class="day-note-box">
+              <p class="section-label">📝 今日個人小筆記（自動儲存）</p>
+              <textarea rows="2" placeholder="例：餐廳訂位 18:30、想買的店名或集合備忘..." oninput="saveDayNote(${i}, this.value)">${escapeHtml(dayNotes[i] || "")}</textarea>
+            </div>
           </div>
         `;
         daysList.appendChild(el);
@@ -1952,11 +2136,11 @@
     // ==================== HOME INSTANT SEARCH ====================
     const staticSearchIndex = [
       { tag: "🚇 交通＆App", title: "金浦機場快線 AREX・交通卡・氣候同行卡", sub: "WOWPASS、T-money、Naver Map、Papago、Uber、CatchTable", view: "transport", viewTitle: "🚇 交通＆必裝 App" },
-      { tag: "💳 消費＆匯率", title: "韓元台幣換算機・信用卡・WOWPASS・現金", sub: "匯率計算、KRW 韓元結帳、實體卡、換錢所", view: "payment", viewTitle: "💳 消費、匯率＆退稅", scrollId: "fx-section" },
+      { tag: "💳 消費＆匯率", title: "韓元台幣換算機・旅伴 AA 記帳分帳・信用卡", sub: "匯率計算、記帳、分帳、AA、公費、WOWPASS、KRW 韓元結帳", view: "payment", viewTitle: "💳 消費、匯率＆退稅", scrollId: "fx-section" },
       { tag: "💸 退稅速查", title: "韓國退稅門檻速查表・金浦機場退稅步驟", sub: "單筆滿 ₩15,000、護照、現場即時退稅、紙本退稅單", view: "payment", viewTitle: "💳 消費、匯率＆退稅" },
       { tag: "🛍️ 必買＆美食", title: "Olive Young・樂天超市・聖水潮牌・冬季大草莓", sub: "Torriden、Biodance、HBAF、Tamburins、馬鈴薯排骨湯、雪濃湯、炸雞、海關肉類禁止", view: "shopping", viewTitle: "🛍️ 必買＆美食" },
       { tag: "👟 尺寸對照", title: "韓國衣服數字碼（85–110）＆鞋子 mm 對照表", sub: "上衣外套尺寸、球鞋 US / EU 對照", view: "shopping", viewTitle: "🛍️ 必買＆美食" },
-      { tag: "🙏 禮節＆注意", title: "用餐禮節・博愛座大忌・公車禁飲料・洋蔥式穿搭", sub: "不端碗、電子入境卡、行動電源夾鏈袋、220V 轉接頭、1330 中文熱線、不便險", view: "etiquette", viewTitle: "🙏 禮節＆注意" },
+      { tag: "🙏 禮節＆緊急撥號", title: "用餐禮節・博愛座大忌・緊急一鍵撥號（1330 / 112 / 119）", sub: "不端碗、電子入境卡、行動電源夾鏈袋、220V 轉接頭、報警、救護車、護照遺失、台北代表部、不便險", view: "etiquette", viewTitle: "🙏 禮節＆注意" },
       { tag: "✈️ 航班＆住宿", title: "自訂飯店韓文地址・司機大字卡・分享網址", sub: "Papago 翻譯飯店、班機時間、備忘錄", view: "flight", viewTitle: "✈️ 航班＆住宿" },
       { tag: "✅ 行前清單", title: "12 項行前確認清單（自動記憶勾選）", sub: "保險、網卡、eSIM、常備藥、環保購物袋、護照", view: "checklist", viewTitle: "✅ 行前確認清單" }
     ];
@@ -2046,6 +2230,153 @@
       runSearch();
       searchInput.focus();
     });
+
+    // ==================== THEME TOGGLE & COUNTDOWN ====================
+    const THEME_KEY = "seoul_trip_2027_theme";
+    const themeBtn = document.getElementById("theme-toggle");
+
+    function applyTheme(mode) {
+      if (mode === "dark" || mode === "light") {
+        document.documentElement.setAttribute("data-theme", mode);
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      const isDark = mode === "dark" || (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      themeBtn.textContent = isDark ? "☀️" : "🌙";
+    }
+    try { applyTheme(localStorage.getItem(THEME_KEY) || ""); } catch (_) { applyTheme(""); }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = cur ? (cur === "dark" ? "light" : "dark") : (sysDark ? "light" : "dark");
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      applyTheme(next);
+    }
+
+    (function renderCountdown() {
+      const pill = document.getElementById("countdown-pill");
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const tripStart = new Date(2027, 0, 28); // 2027/01/28
+      const tripEnd = new Date(2027, 1, 4);    // 2027/02/04
+      const diffDays = Math.round((tripStart - todayStart) / 86400000);
+      if (diffDays > 0) {
+        pill.textContent = `⏳ 距離出發還有 ${diffDays} 天`;
+      } else if (todayStart <= tripEnd) {
+        pill.textContent = `🇰🇷 首爾旅途中・Day ${Math.abs(diffDays) + 1}`;
+      } else {
+        pill.textContent = `✨ 2027 首爾冬遊回憶`;
+      }
+    })();
+
+    // ==================== EXPENSE SPLITTER (AA) ====================
+    const EXP_KEY = "seoul_trip_2027_expenses_v1";
+    let expenses = [];
+    try { expenses = JSON.parse(localStorage.getItem(EXP_KEY) || "[]"); } catch (_) {}
+
+    function saveExpenses() {
+      try { localStorage.setItem(EXP_KEY, JSON.stringify(expenses)); } catch (_) {}
+    }
+
+    function renderExpenses() {
+      const listEl = document.getElementById("exp-list");
+      const sumEl = document.getElementById("exp-summary");
+      const actEl = document.getElementById("exp-actions");
+      listEl.innerHTML = "";
+
+      if (expenses.length === 0) {
+        sumEl.style.display = "none";
+        actEl.style.display = "none";
+        return;
+      }
+
+      const rate = getRate();
+      let totalKrw = 0;
+      const byPayer = {};
+
+      expenses.forEach((e, idx) => {
+        totalKrw += e.krw;
+        byPayer[e.payer] = (byPayer[e.payer] || 0) + e.krw;
+        const twd = Math.round(e.krw / rate);
+        const perTwd = Math.round(twd / e.split);
+        const row = document.createElement("div");
+        row.className = "exp-item";
+        row.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:700; color:var(--text);">${escapeHtml(e.title)}</div>
+            <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(e.payer)} 付 ₩${e.krw.toLocaleString()} (≈ NT$${twd.toLocaleString()})・${e.split}人分 ≈ NT$${perTwd}/人</div>
+          </div>
+          <button type="button" aria-label="刪除" style="border:none; background:var(--danger-bg); color:var(--danger-text); border-radius:7px; padding:4px 8px; font-size:11.5px; font-weight:700; cursor:pointer;">✕</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          expenses.splice(idx, 1);
+          saveExpenses();
+          renderExpenses();
+        });
+        listEl.appendChild(row);
+      });
+
+      const totalTwd = Math.round(totalKrw / rate);
+      const payerSummary = Object.entries(byPayer)
+        .map(([p, k]) => `${escapeHtml(p)}：₩${k.toLocaleString()}（約 NT$${Math.round(k / rate).toLocaleString()}）`)
+        .join("<br/>");
+
+      sumEl.style.display = "block";
+      sumEl.innerHTML = `<p class="section-label">📊 目前總計：₩${totalKrw.toLocaleString()}（約 NT$${totalTwd.toLocaleString()}）</p><p>${payerSummary}</p>`;
+      actEl.style.display = "grid";
+    }
+
+    function addExpense() {
+      const titleEl = document.getElementById("exp-title");
+      const krwEl = document.getElementById("exp-krw");
+      const payerEl = document.getElementById("exp-payer");
+      const splitEl = document.getElementById("exp-split");
+      const title = titleEl.value.trim();
+      const krw = Math.round(parseFloat(krwEl.value));
+      const payer = payerEl.value.trim() || "我";
+      const split = Math.max(1, parseInt(splitEl.value, 10) || 1);
+      if (!title || isNaN(krw) || krw <= 0) {
+        showToast("請輸入項目名稱與正確韓元金額！");
+        return;
+      }
+      expenses.unshift({ title, krw, payer, split });
+      saveExpenses();
+      renderExpenses();
+      titleEl.value = "";
+      krwEl.value = "";
+      showToast("✅ 已記帳！");
+    }
+
+    function copyExpenseReport() {
+      const rate = getRate();
+      let totalKrw = 0;
+      const lines = ["🇰🇷 首爾行旅伴對帳明細（匯率 1:" + rate + "）", "----------------"];
+      expenses.forEach(e => {
+        totalKrw += e.krw;
+        const twd = Math.round(e.krw / rate);
+        const per = Math.round(twd / e.split);
+        lines.push(`• ${e.title}｜${e.payer} 付 ₩${e.krw.toLocaleString()} (約NT$${twd})｜${e.split}人分約 NT$${per}/人`);
+      });
+      lines.push("----------------");
+      lines.push(`總花費：₩${totalKrw.toLocaleString()}（約 NT$${Math.round(totalKrw / rate).toLocaleString()}）`);
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("📋 已複製對帳明細，可直接貼到 LINE！"));
+      } else {
+        prompt("請複製對帳明細：", text);
+      }
+    }
+
+    function clearExpenses() {
+      if (!confirm("確定要清空全部記帳紀錄嗎？")) return;
+      expenses = [];
+      saveExpenses();
+      renderExpenses();
+      showToast("已清空記帳");
+    }
+
+    renderExpenses();
 
     // ==================== PWA SERVICE WORKER ====================
     if ("serviceWorker" in navigator) {
