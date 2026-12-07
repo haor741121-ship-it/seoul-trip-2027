@@ -1,4 +1,4 @@
-const CACHE_NAME = "seoul-trip-2027-v2";
+const CACHE_NAME = "seoul-trip-2027-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
